@@ -78,7 +78,7 @@ const TINT_ART = { sky: true, "wave-1": true, "wave-2": true, "wave-3": true, "w
 * { box-sizing: border-box; }
 body, h1, h2, h3, p { margin: 0; }
 html, body { overflow: hidden; }
-#page-scroll { position: relative; height: 100vh; height: 100dvh; overflow-y: auto; overscroll-behavior-y: contain; overflow-anchor: none; scroll-padding-top: var(--scroll-bar-height, 0px); --masthead-viewport: min(var(--intro-viewport, 100vh), 100vh); --logo-width: clamp(112px, 62vh, 540px); }
+#page-scroll { position: relative; isolation: isolate; height: 100vh; height: 100dvh; overflow-y: auto; overscroll-behavior-y: contain; overflow-anchor: none; scroll-padding-top: var(--scroll-bar-height, 0px); --masthead-viewport: min(var(--intro-viewport, 100vh), 100vh); --logo-width: clamp(112px, 62vh, 540px); }
 @supports (height: 100svh) {
   #page-scroll { --masthead-viewport: min(var(--intro-viewport, 100svh), 100svh); --logo-width: clamp(112px, 62svh, 540px); }
 }
@@ -122,7 +122,7 @@ html, body { overflow: hidden; }
 .sea-stars { position: absolute; top: 24%; left: 5%; width: 94px; height: 92px; opacity: 0; }
 .sea-stars::before { content: ""; position: absolute; top: 11px; left: 3px; width: 3px; height: 3px; border-radius: 50%; background: #eef5e9; box-shadow: 38px -11px #eef5e9, 79px 22px #eef5e9, 12px 64px #eef5e9, 61px 74px #eef5e9; }
 .sea-glint { position: absolute; inset: 43% -60px auto; height: 13%; background: repeating-linear-gradient(0deg, transparent 0 17px, rgb(255 239 189 / .46) 17px 19px, transparent 19px 31px); mask-image: repeating-linear-gradient(90deg, transparent 0 20px, black 75px 100px, transparent 145px 270px); }
-main, footer { position: relative; }
+main, footer { position: relative; z-index: 1; }
 .wrap { width: min(1056px, 100%); margin: auto; padding-inline: clamp(14px, 4vw, 44px); }
 header { position: sticky; top: calc(-1 * var(--masthead-offset, 100vh)); z-index: 2; background: #005f85; color: var(--cream); }
 .masthead { display: grid; align-content: center; min-height: max(0px, calc(var(--masthead-viewport) - var(--schedule-intro-height, 130px) - var(--scroll-bar-height, 0px))); padding-block: 18px; }
@@ -151,7 +151,7 @@ h2 { font-size: 1.32rem; color: var(--wine); }
 .day-link:hover { background: var(--cream); }
 .jump-now { background: var(--wine); color: var(--cream); }
 .header-marker { position: absolute; top: calc(var(--masthead-offset, 100vh) - 1px); left: 0; width: 1px; height: 1px; pointer-events: none; }
-.scroll-bar { position: relative; overflow: clip; color: var(--cream); }
+.scroll-bar { position: relative; overflow: hidden; overflow: clip; color: var(--cream); }
 .scroll-bar .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; column-gap: 14px; padding-block: 3px; }
 .scroll-bar .stream { min-height: 32px; padding-inline: 7px; font-size: .81rem; background: var(--card); color: var(--wine); }
 .scroll-bar:not(.is-measured) .stream { visibility: hidden; }
@@ -209,7 +209,7 @@ footer { background: var(--sea); color: var(--cream); padding-block: 14px; font:
 @media (max-width: 620px) {
   .details { gap: 3px 12px; }
   .dates { font-size: .91rem; }
-  main.wrap { width: calc(100% - 12px); padding-inline: 12px; background: rgb(246 238 219 / .88); }
+  main.wrap { width: calc(100% - 12px); padding-inline: 12px; }
   .sessions { --spine: 5.25rem; }
   .session { gap: 0 9px; }
   .program, .support .program { padding-inline: 8px; }
@@ -219,8 +219,10 @@ footer { background: var(--sea); color: var(--cream); padding-block: 14px; font:
   .people { flex-direction: column; align-items: flex-start; gap: 2px; }
   .scroll-event { width: 100%; }
 }
-@media (max-width: 760px) {
-  .sea-fin, .sea-wave, .sea-sky, .sea-glint { display: none; }
+@media (max-width: 760px), (hover: none), (pointer: coarse) {
+  #page-scroll { background: linear-gradient(#ede0c7, #b6d7de); }
+  .sea-anchor { display: none; }
+  main.wrap { background: var(--paper); }
 }
 @media (prefers-reduced-motion: reduce) {
   .scroll-bar.is-measured :is(.twitch-slot .stream, .scroll-title, .scroll-days) { transition: none; }
@@ -609,7 +611,7 @@ const moon = scene.querySelector(".sea-moon");
 const stars = scene.querySelector(".sea-stars");
 const glint = scene.querySelector(".sea-glint");
 const scheduleBody = document.querySelector("main");
-const desktopSea = matchMedia("(min-width: 761px)");
+const desktopSea = matchMedia("(min-width: 761px) and (hover: hover) and (pointer: fine)");
 let needsLayout = true;
 let layout = { distance: 1, width: 0 };
 let seaAnchor = { top: 0, progress: 0 };
@@ -670,12 +672,12 @@ function sceneProgressAt(top) {
 }
 
 function updateSea(top) {
+  if (!desktopSea.matches) return;
   const progress = reducedMotion.matches ? 0 : sceneProgressAt(top);
   const phase = progress * 3;
   if (phase === lastPhase) return;
   lastPhase = phase;
   updateSky(progress);
-  if (!desktopSea.matches) return;
 
   const segment = Math.min(2, Math.floor(phase));
   const { stops } = layout;
@@ -876,14 +878,14 @@ function loadSeaAssets() {
   loadedDesktopArt = true;
   waves.forEach(loadWave);
   readArt("fin").then((image) => mountTexture(fin, "fin", image));
+  readArt("sky").then((image) => {
+    if (!image) return;
+    skyRatio = image.naturalWidth / image.naturalHeight;
+    skyBelt = mountTexture(skyArt, "sky", image);
+    scene.classList.add("has-sky-art");
+    invalidateLayout();
+  });
 }
-readArt("sky").then((image) => {
-  if (!image) return;
-  skyRatio = image.naturalWidth / image.naturalHeight;
-  skyBelt = mountTexture(skyArt, "sky", image);
-  scene.classList.add("has-sky-art");
-  invalidateLayout();
-});
 desktopSea.addEventListener("change", loadSeaAssets);
 loadSeaAssets();
 
