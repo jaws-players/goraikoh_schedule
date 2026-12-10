@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://jaws-players.github.io/goraikoh_schedule/sitemap.xml

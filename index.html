@@ -1,0 +1,981 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="RTAイベント「JAWS PLAYERS 御来鮫」の配信スケジュール。2027年1月9日〜11日開催。走者名、ゲーム、カテゴリ、開始時刻を日別に掲載し、Twitchの配信先を案内します。">
+<title>JAWS PLAYERS 御来鮫 スケジュール</title>
+<link rel="canonical" href="https://jaws-players.github.io/goraikoh_schedule/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JAWS PLAYERS 御来鮫">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="JAWS PLAYERS 御来鮫 スケジュール">
+<meta property="og:description" content="RTAイベント「JAWS PLAYERS 御来鮫」の配信スケジュール。2027年1月9日〜11日開催。走者名、ゲーム、カテゴリ、開始時刻を日別に掲載し、Twitchの配信先を案内します。">
+<meta property="og:url" content="https://jaws-players.github.io/goraikoh_schedule/">
+<meta property="og:image" content="https://jaws-players.github.io/goraikoh_schedule/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="JAWS PLAYERS 御来鮫のロゴ。サメと日の出のイラスト">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="JAWS PLAYERS 御来鮫 スケジュール">
+<meta name="twitter:description" content="RTAイベント「JAWS PLAYERS 御来鮫」の配信スケジュール。2027年1月9日〜11日開催。走者名、ゲーム、カテゴリ、開始時刻を日別に掲載し、Twitchの配信先を案内します。">
+<meta name="twitter:image" content="https://jaws-players.github.io/goraikoh_schedule/assets/og.png">
+<meta name="twitter:image:alt" content="JAWS PLAYERS 御来鮫のロゴ。サメと日の出のイラスト">
+<!-- Search Console の所有権確認用 HTML タグはここに貼り付ける。 -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Event",
+  "name": "JAWS PLAYERS 御来鮫",
+  "startDate": "2027-01-09T12:30:00+09:00",
+  "endDate": "2027-01-11T21:30:00+09:00",
+  "eventAttendanceMode": "https://schema.org/OnlineEventAttendanceMode",
+  "eventStatus": "https://schema.org/EventScheduled",
+  "location": {
+    "@type": "VirtualLocation",
+    "url": "https://www.twitch.tv/jaws_players"
+  },
+  "image": "https://jaws-players.github.io/goraikoh_schedule/assets/og.png",
+  "url": "https://jaws-players.github.io/goraikoh_schedule/",
+  "description": "RTAイベント「JAWS PLAYERS 御来鮫」の配信スケジュール。2027年1月9日〜11日開催。走者名、ゲーム、カテゴリ、開始時刻を日別に掲載し、Twitchの配信先を案内します。",
+  "organizer": {
+    "@type": "Organization",
+    "name": "JAWS PLAYERS",
+    "url": "https://jaws-players.github.io/goraikoh_schedule/"
+  }
+}
+</script>
+<script>
+// スプレッドシートの「ウェブに公開」で発行した schedule タブの CSV URL。
+const CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQqvGRUwLdy6rLCNcju6jaM2sCanrMvAQvyEFA2hunxbx2gUKLDFLXUL2HzmXjUAaIt4U-Bm8X57-wZ/pub?gid=0&single=true&output=csv";
+// カラー素材は false にすると元の色で表示する。泡は常に元の色。
+const TINT_ART = { sky: true, "wave-1": true, "wave-2": true, "wave-3": true, "wave-4": true, fin: true };
+</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&amp;display=swap">
+<style>
+:root {
+  color-scheme: light;
+  --sea: #005f85;
+  --paper: #f6eedb;
+  --cream: #f7fecd;
+  --card: #fffaf0;
+  --wine: #760e01;
+  --ink: #261d19;
+  --control-radius: 7px;
+  /* 素材色は朝・昼・夕・夜の順。各色を #RRGGBB で指定する。 */
+  --sky-colors: #f5d8ae #cee9e9 #ffb572 #536c87;
+  --wave-1-colors: #c2ded1 #c4eafb #ffd39a #93afc8;
+  --wave-2-colors: #b0d7cb #acdff7 #f5aa73 #83a6c0;
+  --wave-3-colors: #97ccbf #91cfea #de8a59 #759bb8;
+  --wave-4-colors: #81c3b6 #79bce1 #bd704d #6890b1;
+  --fin-colors: #527779 #42757c #546578 #6988a1;
+  --body: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", Meiryo, sans-serif;
+  --display: var(--body);
+  font: 500 100%/1.65 var(--body);
+  color: var(--ink);
+  background: var(--paper);
+}
+* { box-sizing: border-box; }
+body, h1, h2, h3, p { margin: 0; }
+html, body { overflow: hidden; }
+#page-scroll { position: relative; height: 100vh; height: 100dvh; overflow-y: auto; overscroll-behavior-y: contain; overflow-anchor: none; scroll-padding-top: var(--scroll-bar-height, 0px); }
+[hidden] { display: none !important; }
+.sea-anchor { position: sticky; top: 0; z-index: 0; height: 0; pointer-events: none; }
+.sea-scene { position: absolute; inset: 0 0 auto; height: var(--scene-height, 100vh); overflow: hidden; background: linear-gradient(var(--fallback-dawn, #f4d1a0) 0 35%, #9ac5c8 42%, #43879a 49%); }
+.sea-light { position: absolute; inset: 0; opacity: 0; }
+.sea-day { background: linear-gradient(var(--fallback-day, #c8e6ec) 0 35%, #b6e0ee 42%, #5d9dbf 49%); }
+.sea-dusk { background: linear-gradient(var(--fallback-dusk, #ffb572) 0 35%, #efb483 42%, #a9694e 49%); }
+.sea-night { background: linear-gradient(var(--fallback-night, #273955) 0 35%, #527283 42%, #184160 49%); }
+.sea-scene.has-sky-art { --fallback-dawn: transparent; --fallback-day: transparent; --fallback-dusk: transparent; --fallback-night: transparent; }
+.sea-scene.has-wave-art .sea-glint { display: none; }
+.sea-wave { position: absolute; inset: auto calc(-1 * var(--wave-width)); height: var(--wave-height); --art-size: var(--wave-width) var(--wave-height); --art-repeat: repeat-x; }
+.sea-wave::before { content: ""; position: absolute; inset: 0; opacity: var(--wave-opacity); background: radial-gradient(ellipse at 50% 105%, transparent 54%, #ebf6ee 55% 57%, transparent 58%) 0 0 / var(--art-size) repeat-x; }
+.sea-wave.has-art::before { content: none; }
+.wave-1 { --wave-width: 320px; --wave-height: 48px; --art-height: 72px; --wave-opacity: .30; top: 39%; }
+.wave-2 { --wave-width: 380px; --wave-height: 62px; --art-height: 96px; --wave-opacity: .47; top: 42%; }
+.wave-3 { --wave-width: 430px; --wave-height: 78px; --art-height: 120px; --wave-opacity: .66; top: 48%; }
+.wave-4 { --wave-width: 490px; --wave-height: 96px; --art-height: 152px; --wave-opacity: .84; top: 56%; }
+.sea-texture, .art-layer, .sea-foam { position: absolute; inset: 0; }
+.sea-texture { isolation: isolate; }
+.art-layer, .sea-foam { background-position: var(--art-position, 0 0); background-repeat: var(--art-repeat, no-repeat); background-size: var(--art-size, 100% 100%); }
+.art-tone { mix-blend-mode: plus-lighter; opacity: var(--tone, 0); }
+/* 手前の波の下端中央を、同じ着色レイヤーの中で下方へ塗り広げる。 */
+.wave-4.has-art .sea-texture { height: var(--scene-height); }
+.wave-4 .art-layer::after { content: ""; position: absolute; top: var(--wave-height); left: 0; width: 1px; height: 1px; background: inherit; background-position: center bottom; background-repeat: no-repeat; transform: scale(calc(var(--bed-width, 1) + 2 * var(--wave-tile, 0)), var(--bed-scale, 1)); transform-origin: top left; }
+.sea-sky-art { position: absolute; inset: 0 0 auto; height: calc(39% + var(--sky-overlap, 0px)); overflow: hidden; --art-size: auto 100%; --art-repeat: repeat-x; }
+.sea-sky-art .sea-texture { inset-inline: calc(-1 * var(--sky-tile, 0px)); }
+.sea-fin { --fin-width: 112px; position: absolute; top: calc(48% - 52px); left: calc(-1 * var(--fin-width)); width: var(--fin-width); height: 90px; transform: translateX(calc(100vw + var(--fin-width))); }
+.sea-fin::before { content: ""; position: absolute; inset: 0; background: #173e53; clip-path: polygon(0 100%, 15% 84%, 42% 37%, 68% 10%, 82% 4%, 76% 36%, 82% 70%, 100% 100%); }
+.sea-fin.has-art::before { content: none; }
+.sea-fin { --art-size: contain; --art-position: center; }
+.sea-sky { position: absolute; inset: 0 0 auto; height: 39%; overflow: hidden; }
+.sea-cloud { position: absolute; top: 45%; right: 5%; width: 67px; height: 17px; border-radius: 18px; background: #fff8df; }
+.sea-cloud::before { content: ""; position: absolute; left: 14px; bottom: 0; width: 26px; height: 28px; border-radius: 50%; background: currentColor; box-shadow: 17px 4px currentColor; }
+.sea-cloud { color: #fff8df; }
+.sea-cloud-night { background: #8b9caf; color: #8b9caf; opacity: 0; }
+.sea-sun, .sea-moon { position: absolute; top: 0; left: 0; width: 44px; height: 44px; transform: translateY(100vh); border-radius: 50%; }
+.sea-sun { width: 56px; height: 56px; background: #ffdf72; }
+.sea-moon { background: #fff0bb; clip-path: path("M22 0 A22 22 0 0 1 22 44 A16.8 22 0 0 0 22 0Z"); }
+.sea-stars { position: absolute; top: 24%; left: 5%; width: 94px; height: 92px; opacity: 0; }
+.sea-stars::before { content: ""; position: absolute; top: 11px; left: 3px; width: 3px; height: 3px; border-radius: 50%; background: #eef5e9; box-shadow: 38px -11px #eef5e9, 79px 22px #eef5e9, 12px 64px #eef5e9, 61px 74px #eef5e9; }
+.sea-glint { position: absolute; inset: 43% -60px auto; height: 13%; background: repeating-linear-gradient(0deg, transparent 0 17px, rgb(255 239 189 / .46) 17px 19px, transparent 19px 31px); mask-image: repeating-linear-gradient(90deg, transparent 0 20px, black 75px 100px, transparent 145px 270px); }
+main, footer { position: relative; }
+.wrap { width: min(1056px, 100%); margin: auto; padding-inline: clamp(14px, 4vw, 44px); }
+header { position: sticky; top: calc(-1 * var(--masthead-offset, 100vh)); z-index: 2; background: #005f85; color: var(--cream); }
+.masthead { padding-block: clamp(18px, 4vw, 42px) clamp(18px, 3vw, 30px); }
+h1 { display: grid; justify-items: center; gap: 5px; border-radius: 12px; font: 900 clamp(.88rem, 2vw, 1.12rem)/1.3 var(--display); color: var(--wine); text-align: center; }
+header h1 { color: inherit; }
+.logo { display: grid; place-items: center; width: min(100%, 540px); aspect-ratio: 15 / 8; border: 2px dashed var(--wine); border-radius: 20px; font: 700 .9rem var(--body); }
+.logo.has-image { border: 0; }
+header .logo { border-color: currentColor; }
+.logo img { display: block; width: 100%; height: 100%; min-height: 0; object-fit: contain; }
+.details { display: flex; align-items: center; justify-content: center; gap: 7px 17px; flex-wrap: wrap; margin-top: 10px; text-align: center; }
+.dates { font-weight: 800; }
+.stream { display: inline-flex; align-items: center; justify-content: center; min-height: 34px; color: var(--cream); background: var(--wine); padding: 4px 9px; border-radius: var(--control-radius); font-weight: 900; line-height: 1.2; text-decoration: none; }
+.stream:hover { text-decoration: underline; text-underline-offset: .2em; }
+main.wrap { width: min(1056px, calc(100% - 20px)); padding-block: 22px 36px; min-height: 50vh; background: rgb(246 238 219 / .84); }
+.heading { display: flex; flex-wrap: wrap; align-items: baseline; gap: 3px 15px; }
+h2 { font-size: 1.32rem; color: var(--wine); }
+.heading p { color: var(--sea); font-size: .92rem; font-weight: 700; }
+.day-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 9px; margin-top: 10px; }
+#day-links { justify-content: flex-start; }
+.day-link, .jump-now { display: inline-flex; align-items: center; justify-content: center; gap: .2em; min-height: 44px; padding: 5px 11px; border: 0; border-radius: var(--control-radius); background: transparent; color: var(--wine); font: inherit; font-weight: 900; line-height: 1.25; text-align: center; text-decoration: none; cursor: pointer; }
+.day-link { border: 2px solid currentColor; padding: 3px 9px; background: var(--paper); }
+#day-links .day-link { inline-size: 86px; padding-inline: 4px; }
+#day-links .day-link, .scroll-days .day-link { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.day-link .weekday { font-size: .91em; font-feature-settings: "palt"; }
+.day-link:hover { background: var(--cream); }
+.jump-now { background: var(--wine); color: var(--cream); }
+.header-marker { position: absolute; top: calc(var(--masthead-offset, 100vh) - 1px); left: 0; width: 1px; height: 1px; pointer-events: none; }
+.scroll-bar { position: relative; overflow: clip; color: var(--cream); }
+.scroll-bar .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; column-gap: 14px; padding-block: 3px; }
+.scroll-bar .stream { min-height: 32px; padding-inline: 7px; font-size: .81rem; background: var(--card); color: var(--wine); }
+.scroll-bar:not(.is-measured) .stream { visibility: hidden; }
+.twitch-slot { display: flex; align-items: center; }
+.twitch-slot .stream { position: relative; z-index: 1; transform: translate(var(--twitch-x, 0px), var(--twitch-y, 0px)); }
+.scroll-title, .scroll-days { transform: translateY(var(--scroll-bar-height, 100px)); }
+.scroll-bar.is-measured :is(.twitch-slot .stream, .scroll-title, .scroll-days) { transition: transform 300ms cubic-bezier(.22, .76, .42, 1.04); }
+.is-stuck .scroll-bar :is(.twitch-slot .stream, .scroll-title, .scroll-days) { transform: none; }
+.scroll-bar :focus-visible { outline-color: var(--cream); }
+.scroll-event { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: .88rem; }
+.scroll-days { display: flex; align-items: center; gap: 5px; min-height: 44px; font-size: .81rem; }
+.scroll-days .day-link, .scroll-days .jump-now { padding-inline: 8px; }
+.scroll-days .day-link { inline-size: 40px; padding-inline: 2px; color: var(--cream); background: var(--sea); }
+.scroll-days .day-link:hover, .scroll-days [aria-current="date"] { background: var(--cream); border-color: var(--cream); color: var(--wine); }
+.scroll-days .jump-now { border: 2px solid var(--cream); padding: 3px 6px; }
+.day-section { margin-top: clamp(42px, 6vw, 68px); scroll-margin-top: 22px; }
+.day-heading { color: var(--wine); text-align: center; font: 900 clamp(28px, 5vw, 45px)/1.15 var(--display); padding-bottom: 15px; border-bottom: 2px solid var(--wine); }
+.section-nav { font-size: .88rem; }
+:focus-visible { outline: 2px solid var(--sea); outline-offset: 2px; }
+.sessions { --spine: 8rem; position: relative; list-style: none; padding: 0; margin: 13px 0 0; }
+.sessions::before { position: absolute; left: var(--spine); top: 13px; bottom: 14px; width: 2px; background: var(--sea); content: ""; }
+.session { position: relative; display: grid; grid-template-columns: var(--spine) minmax(0, 1fr); gap: 0 17px; align-items: start; margin-top: 8px; overflow-wrap: anywhere; }
+.session::before { position: absolute; left: var(--spine); top: 15px; width: 10px; height: 10px; border-radius: 50%; transform: translateX(-4px); background: var(--wine); content: ""; }
+.program { background: var(--card); background-clip: padding-box; padding: 12px 14px; border-radius: 12px; }
+.timing { padding-block: 4px; }
+.session time { display: inline-block; font: 400 1.5rem/.95 var(--display); color: var(--wine); white-space: nowrap; }
+.end { display: block; color: var(--sea); font-size: .85rem; font-weight: 700; }
+.meta { color: var(--sea); font-size: .9rem; font-weight: 700; }
+.category { display: inline-block; border: 2px solid currentColor; border-radius: var(--control-radius); background: var(--card); color: var(--wine); margin: 6px 0 4px; padding: 0 7px; }
+.people { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 12px; }
+.names { font-weight: 700; }
+.support { color: var(--sea); }
+.support::before { background: var(--sea); width: 6px; height: 6px; transform: translateX(-2px); }
+.support .program { background: transparent; padding: 7px 13px; }
+.support time { color: var(--sea); font: inherit; font-size: .86rem; font-weight: 700; }
+.marker { display: table; font-size: .72rem; font-weight: 900; padding: 0 7px; margin-top: 3px; border-radius: var(--control-radius); background: var(--sea); color: white; white-space: nowrap; }
+.marker.live { background: var(--wine); color: var(--cream); }
+.program summary { position: relative; display: block; cursor: pointer; list-style: none; padding-right: 24px; }
+.program summary::-webkit-details-marker { display: none; }
+.program summary::after { content: "+"; position: absolute; top: 0; right: 0; color: var(--wine); font-size: 1.25rem; font-weight: 800; line-height: 1; }
+.program[open] summary::after { content: "−"; }
+.program[data-closing] summary::after { content: "+"; }
+.detail-reveal { display: flow-root; }
+.program-title { display: block; font-size: 1.1rem; font-weight: 800; line-height: 1.55; }
+.support .program-title { font-weight: 700; font-size: .93rem; }
+.session { scroll-margin-top: 15px; }
+.info { border-top: 1px solid #bcad93; margin-top: 8px; padding-top: 7px; font-size: .92rem; }
+.info p { white-space: pre-wrap; }
+.facts { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 3px 10px; margin: 0; }
+.facts dt { color: var(--wine); font-weight: 800; }
+.facts dd { margin: 0; }
+.info ul { margin: 5px 0 0; padding-left: 1.25em; }
+.info a { color: var(--sea); text-underline-offset: 3px; }
+footer { background: var(--sea); color: var(--cream); padding-block: 14px; font: 400 1.24rem var(--display); }
+@media (max-width: 620px) {
+  .details { gap: 3px 12px; }
+  .dates { font-size: .91rem; }
+  main.wrap { width: calc(100% - 12px); padding-inline: 12px; background: rgb(246 238 219 / .88); }
+  .sessions { --spine: 5.25rem; }
+  .session { gap: 0 9px; }
+  .program, .support .program { padding-inline: 8px; }
+  .program-title { font-size: 1rem; }
+  .session time { font-size: 1.23rem; }
+  .support time { font-size: .7rem; }
+  .people { flex-direction: column; align-items: flex-start; gap: 2px; }
+  .scroll-event { width: 100%; }
+}
+@media (max-width: 760px) {
+  .sea-fin, .sea-wave, .sea-sky, .sea-glint { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scroll-bar.is-measured :is(.twitch-slot .stream, .scroll-title, .scroll-days) { transition: none; }
+}
+</style>
+</head>
+<body>
+<div id="page-scroll">
+<div class="sea-anchor" aria-hidden="true">
+  <div class="sea-scene" id="sea-scene">
+    <div class="sea-light sea-day"></div>
+    <div class="sea-light sea-dusk"></div>
+    <div class="sea-light sea-night"></div>
+    <div class="sea-sky-art"></div>
+    <div class="sea-sky">
+      <div class="sea-stars"></div>
+      <div class="sea-sun"></div>
+      <div class="sea-moon"></div>
+      <div class="sea-cloud"></div>
+      <div class="sea-cloud sea-cloud-night"></div>
+    </div>
+    <div class="sea-glint"></div>
+    <div class="sea-wave wave-1"></div>
+    <div class="sea-wave wave-2"></div>
+    <div class="sea-fin"></div>
+    <div class="sea-wave wave-3"></div>
+    <div class="sea-wave wave-4"></div>
+  </div>
+</div>
+<div class="header-marker" id="header-marker" aria-hidden="true"></div>
+<header id="site-header">
+  <div class="wrap masthead">
+    <h1 id="page-top" aria-labelledby="event-name" tabindex="-1">
+      <span class="logo" id="event-logo"><span aria-hidden="true">LOGO</span><img alt="JAWS PLAYERS 御来鮫" hidden></span>
+      <span id="event-name">JAWS PLAYERS 御来鮫</span>
+    </h1>
+    <div class="details">
+      <p class="dates">2027年1月9日(土)〜11日(月・祝)</p>
+    </div>
+  </div>
+  <div class="scroll-bar" id="scroll-bar">
+    <div class="wrap">
+      <div class="scroll-event">
+        <strong class="scroll-title" id="scroll-title" inert>JAWS PLAYERS 御来鮫</strong>
+        <span class="twitch-slot" id="twitch-slot">
+          <a class="stream" target="_blank" rel="noopener noreferrer" href="https://www.twitch.tv/jaws_players">Twitchで配信を見る</a>
+        </span>
+      </div>
+      <nav class="scroll-days" id="scroll-days" aria-label="表示中の日付と日付移動" inert>
+        <strong id="scroll-date"></strong>
+        <button class="jump-now" type="button" hidden>いまここ</button>
+      </nav>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <div class="heading">
+    <h2 id="schedule-title">スケジュール</h2>
+    <p>時刻は日本時間(JST)・進行により前後することがあります</p>
+  </div>
+  <p id="load-status" role="status">スケジュールを読み込み中…</p>
+  <nav class="day-links" id="day-links" aria-label="日付に移動" hidden>
+    <button class="jump-now" type="button" hidden>いまここ</button>
+  </nav>
+  <div id="days"></div>
+  <noscript>スケジュールを表示するにはJavaScriptを有効にしてください。</noscript>
+</main>
+<footer><p class="wrap">JAWS PLAYERS 御来鮫</p></footer>
+</div>
+<script>
+"use strict";
+
+const byId = (id) => document.getElementById(id);
+const dayMs = 86400000;
+const jstOffset = 9 * 3600000;
+const eventYear = 2027;
+const eventDays = [9, 10, 11].map((date) => Date.UTC(eventYear, 0, date) - jstOffset);
+const weekdays = "日月火水木金土";
+const dayFormatter = new Intl.DateTimeFormat("ja-JP", { timeZone: "Asia/Tokyo", month: "numeric", day: "numeric" });
+
+function clockMs(time) {
+  const parts = /^([01]\d|2[0-3]):([0-5]\d)$/.exec(time);
+  if (!parts) throw new Error("不正な時刻");
+  return (Number(parts[1]) * 60 + Number(parts[2])) * 60000;
+}
+
+function readCsv(source) {
+  const rows = [];
+  const input = source.replace(/^\uFEFF/, "");
+  let row = [], field = "", quoted = false, closed = false;
+  for (let i = 0; i <= input.length; i++) {
+    const char = input[i];
+    if (quoted) {
+      if (char === '"' && input[i + 1] === '"') {
+        field += '"';
+        i++;
+      } else if (char === '"') {
+        quoted = false;
+        closed = true;
+      } else if (char === undefined) {
+        throw new Error("閉じていない引用符");
+      } else {
+        field += char;
+      }
+    } else if (char === "," || char === "\r" || char === "\n" || char === undefined) {
+      row.push(field);
+      field = "";
+      closed = false;
+      if (char !== ",") {
+        if (row.some((cell) => cell.trim())) rows.push(row);
+        row = [];
+        if (char === "\r" && input[i + 1] === "\n") i++;
+      }
+    } else if (char === '"' && !field && !closed) {
+      quoted = true;
+    } else if (char === '"' || (closed && char.trim())) {
+      throw new Error("不正な引用符");
+    } else if (!closed) {
+      field += char;
+    }
+  }
+  return rows;
+}
+
+class MissingScheduleColumns extends Error {}
+
+function readSchedule([header, ...rows]) {
+  const fields = ["day", "kind", "start", "end", "name", "title", "style", "hardware", "est", "setup"];
+  const columns = header?.map((cell) => cell.trim()) ?? [];
+  if (!fields.every((field) => columns.includes(field))) throw new MissingScheduleColumns("CSV に必要な列がありません。");
+  return rows.map((row) => {
+    if (row.length !== columns.length) throw new Error("列数が一致しません");
+    const slot = Object.fromEntries([...fields, "description", "links"].map((field) => [field, row[columns.indexOf(field)] || ""]));
+    const date = /^(1\/(?:9|10|11))(?:[（(][日月火水木金土][）)])?$/.exec(slot.day);
+    if (!date || (!slot.title && slot.kind !== "運営枠") || !["採用", "運営枠", "時間外"].includes(slot.kind)) throw new Error("枠のデータを確認してください");
+    const day = eventDays.find((day) => dayFormatter.format(day) === date[1]);
+    slot.start = slot.start.padStart(5, "0");
+    slot.end = slot.end.padStart(5, "0");
+    const start = day + clockMs(slot.start);
+    const end = day + clockMs(slot.end);
+    return { ...slot, day, from: start, until: end < start ? end + dayMs : end };
+  }).sort((a, b) => a.from - b.from);
+}
+
+function element(tag, value, className) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (value) node.textContent = value.replace(/[Ａ-Ｚａ-ｚ０-９　]/g, (character) => character.normalize("NFKC"));
+  return node;
+}
+
+const entries = [];
+const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+const pageScroll = byId("page-scroll");
+const scrollBar = byId("scroll-bar");
+const siteHeader = byId("site-header");
+const twitchSlot = byId("twitch-slot");
+const scrollTitle = byId("scroll-title");
+const scrollDays = byId("scroll-days");
+const scrollDate = byId("scroll-date");
+const daySections = [];
+let currentEntry;
+
+function moveTo(target, focusTarget = target) {
+  focusTarget.focus({ preventScroll: true });
+  const offset = target.getBoundingClientRect().top - pageScroll.getBoundingClientRect().top;
+  const margin = parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
+  const destination = target.id === "page-top" ? 0 : pageScroll.scrollTop + offset - scrollBar.offsetHeight - margin;
+  const top = Math.max(0, Math.min(destination, pageScroll.scrollHeight - pageScroll.clientHeight));
+  pageScroll.scrollTo({ top, behavior: reducedMotion.matches ? "instant" : "smooth" });
+}
+
+function navigationLink(label, targetId) {
+  const link = element("a", label, "day-link");
+  link.href = "#" + targetId;
+  link.addEventListener("click", (event) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    const target = byId(targetId);
+    moveTo(target, targetId === "page-top" ? target : target.firstElementChild);
+  });
+  return link;
+}
+
+function sectionNavigation(index, label) {
+  const nav = element("nav", null, "day-links section-nav");
+  nav.setAttribute("aria-label", label + "の移動");
+  if (index > 0) nav.append(navigationLink("前の日", "day-" + index));
+  nav.append(navigationLink("一番上", "page-top"));
+  if (index + 1 < eventDays.length) nav.append(navigationLink("次の日", "day-" + (index + 2)));
+  const jump = element("button", "いまここ", "jump-now");
+  jump.type = "button";
+  jump.hidden = true;
+  nav.append(jump);
+  return nav;
+}
+
+function runnerLinks(value) {
+  const result = [];
+  for (const pair of value.split(";")) {
+    const separator = pair.indexOf("|");
+    if (separator < 0) continue;
+    const name = pair.slice(0, separator).trim();
+    const rawUrl = pair.slice(separator + 1).trim();
+    if (!name || !/^https:\/\//i.test(rawUrl)) continue;
+    try {
+      const url = new URL(rawUrl);
+      if (url.protocol === "https:" && !url.username && !url.password) result.push({ name, url: url.href });
+    } catch {
+      // URL として読めない値は表示しない。
+    }
+  }
+  return result;
+}
+
+function renderDetails(slot) {
+  const info = element("div", null, "info");
+  const facts = element("dl", null, "facts");
+  for (const [label, value] of [["目標タイム", slot.kind === "採用" ? targetTime(slot.est) : ""], ["セットアップ時間", durationLabel(slot.setup)],
+    ["機種", slot.hardware], ["カテゴリ", slot.style]]) {
+    if (value && value !== "-") facts.append(element("dt", label), element("dd", value));
+  }
+  if (slot.description) info.append(element("p", slot.description));
+  if (facts.childElementCount) info.append(facts);
+  const links = runnerLinks(slot.links);
+  if (links.length) {
+    const list = element("ul");
+    list.setAttribute("aria-label", "走者の紹介リンク");
+    for (const { name, url } of links) {
+      const row = element("li");
+      const link = element("a", name);
+      link.href = url;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      row.append(link);
+      list.append(row);
+    }
+    info.append(list);
+  }
+  const reveal = element("div", null, "detail-reveal");
+  if (info.childElementCount) reveal.append(info);
+  return reveal;
+}
+
+function durationLabel(value) {
+  const parts = /^(\d+):([0-5]\d):[0-5]\d$/.exec(value);
+  return parts ? Number(parts[1]) + ":" + parts[2] : value;
+}
+
+function targetTime(value) {
+  const parts = /^(\d{1,2}):([0-5]\d):([0-5]\d)$/.exec(value);
+  return parts ? parts[1].padStart(2, "0") + ":" + parts[2] + ":" + parts[3] : "";
+}
+
+function renderSchedule(schedule) {
+  for (const [index, day] of eventDays.entries()) {
+    const label = dayFormatter.format(day) + "(" + weekdays[new Date(day + jstOffset).getUTCDay()] + ")";
+    const panel = element("section", null, "day-section");
+    panel.id = "day-" + (index + 1);
+    const heading = element("h3", label, "day-heading");
+    heading.id = panel.id + "-heading";
+    heading.tabIndex = -1;
+    panel.setAttribute("aria-labelledby", heading.id);
+    panel.append(heading, sectionNavigation(index, label));
+    const dayNav = byId("day-links");
+    const date = dayFormatter.format(day);
+    const weekday = weekdays[new Date(day + jstOffset).getUTCDay()];
+    const topLink = navigationLink(date, panel.id);
+    topLink.append(element("span", "(" + weekday + ")", "weekday"));
+    dayNav.insertBefore(topLink, dayNav.querySelector(".jump-now"));
+    const barLink = navigationLink(date, panel.id);
+    barLink.setAttribute("aria-label", label + "へ移動");
+    scrollDays.insertBefore(barLink, scrollDays.querySelector(".jump-now"));
+    daySections.push({ panel, barLink, label });
+
+    const list = element("ol", null, "sessions");
+    for (const slot of schedule.filter((slot) => slot.day === day)) {
+      const support = slot.kind !== "採用";
+      const item = element("li", null, support ? "session support" : "session");
+      const timing = element("div", null, "timing");
+      const time = element("time", support ? slot.start + "–" + slot.end : slot.start);
+      time.dateTime = slot.start;
+      const marker = element("span", null, "marker");
+      marker.hidden = true;
+      timing.append(time);
+      if (!support) timing.append(element("span", "–" + slot.end, "end"));
+      timing.append(marker);
+      const program = element("details", null, "program");
+      const summary = element("summary");
+      summary.append(element("span", slot.kind === "運営枠" ? "運営企画" : slot.title, "program-title"));
+      if (!support) {
+        summary.append(element("span", slot.style, "meta category"));
+        const people = element("span", null, "people");
+        people.append(element("span", slot.name, "names"), element("span", slot.hardware, "meta"));
+        summary.append(people);
+      }
+      program.append(summary, renderDetails(slot));
+      item.append(timing, program);
+      entries.push({ slot, marker, item, summary });
+      list.append(item);
+    }
+    panel.append(list.childElementCount ? list : element("p", "この日の予定はありません。"));
+    byId("days").append(panel);
+  }
+  byId("day-links").hidden = false;
+}
+
+let previewNow = null;
+
+function updateMarkers(now = previewNow ?? Date.now()) {
+  const endOfEvent = Math.max(eventDays.at(-1) + dayMs, ...entries.map(({ slot }) => slot.until));
+  const inEvent = now >= eventDays[0] && now < endOfEvent;
+  const next = inEvent ? entries.find(({ slot }) => slot.from > now) : null;
+  currentEntry = null;
+  for (const entry of entries) {
+    const live = inEvent && entry.slot.from <= now && now < entry.slot.until;
+    if (live && !currentEntry) currentEntry = entry;
+    entry.marker.textContent = live ? "放送中" : next === entry ? "次" : "";
+    entry.marker.hidden = !entry.marker.textContent;
+    entry.marker.classList.toggle("live", live);
+  }
+  for (const button of document.querySelectorAll(".jump-now")) button.hidden = !currentEntry;
+}
+
+pageScroll.addEventListener("click", (event) => {
+  const summary = event.target.closest(".program summary");
+  if (summary) {
+    event.preventDefault();
+    toggleDetails(summary.parentElement);
+  } else if (event.target.closest(".jump-now") && currentEntry) {
+    moveTo(currentEntry.item, currentEntry.summary);
+  }
+});
+
+const detailAnimations = new Map();
+let heldProgress = null;
+function toggleDetails(program) {
+  const reveal = program.lastElementChild;
+  const previous = detailAnimations.get(program);
+  const opening = !program.open || program.hasAttribute("data-closing");
+  const startHeight = program.open ? reveal.getBoundingClientRect().height : 0;
+  const startOpacity = previous ? Number(getComputedStyle(reveal).opacity) : Number(program.open);
+  heldProgress ??= sceneProgressAt(pageScroll.scrollTop);
+  previous?.cancel();
+
+  function finish() {
+    program.open = opening;
+    program.removeAttribute("data-closing");
+    reveal.style.overflow = "";
+    detailAnimations.delete(program);
+    if (!detailAnimations.size) invalidateLayout();
+  }
+
+  if (reducedMotion.matches) {
+    finish();
+    return;
+  }
+  program.open = true;
+  program.toggleAttribute("data-closing", !opening);
+  reveal.style.overflow = "hidden";
+  const endHeight = opening ? reveal.scrollHeight : 0;
+  const animation = reveal.animate(
+    [{ height: startHeight + "px", opacity: startOpacity }, { height: endHeight + "px", opacity: Number(opening) }],
+    { duration: 230, easing: "ease-in-out" }
+  );
+  detailAnimations.set(program, animation);
+  animation.onfinish = finish;
+}
+
+let scrollFrame = 0;
+let visibleDay;
+const scene = byId("sea-scene");
+const [daylight, sunset, night] = scene.querySelectorAll(".sea-light");
+const waves = [...scene.querySelectorAll(".sea-wave")];
+const waveTiles = waves.map((wave) => parseFloat(getComputedStyle(wave).getPropertyValue("--wave-width")));
+const skyArt = scene.querySelector(".sea-sky-art");
+let skyRatio = 0;
+let skyBelt;
+const fin = scene.querySelector(".sea-fin");
+const [cloud, nightCloud] = scene.querySelectorAll(".sea-cloud");
+const sun = scene.querySelector(".sea-sun");
+const moon = scene.querySelector(".sea-moon");
+const stars = scene.querySelector(".sea-stars");
+const glint = scene.querySelector(".sea-glint");
+const scheduleBody = document.querySelector("main");
+const desktopSea = matchMedia("(min-width: 761px)");
+let needsLayout = true;
+let layout = { distance: 1, width: 0 };
+let seaAnchor = { top: 0, progress: 0 };
+let lastPhase;
+let hasTintArt = false;
+const toneNames = ["dawn", "day", "dusk", "night"];
+const clampProgress = (value) => Math.max(0, Math.min(1, value));
+function placeSkyBody(body, progress, radius) {
+  const { width, horizon, barHeight } = layout;
+  if (progress < 0 || progress > 1) {
+    body.style.transform = "translateY(" + horizon + "px)";
+    return;
+  }
+  // 左の水平線から画面中央の高い位置を通り、右へ沈む。
+  const x = width * (.025 + .95 * progress);
+  const peak = Math.min(horizon, Math.max(barHeight + 34, horizon * .26));
+  const y = horizon + 28 - (horizon + 28 - peak) * Math.sin(progress * Math.PI);
+  body.style.transform = "translate(" + (x - radius) + "px," + (y - radius) + "px)";
+}
+
+function updateSky(progress) {
+  const noon = clampProgress((progress - .12) / .23);
+  const evening = clampProgress((progress - .49) / .23);
+  const darkness = clampProgress((progress - .72) / .20);
+  daylight.style.opacity = noon;
+  sunset.style.opacity = evening;
+  night.style.opacity = darkness;
+  if (hasTintArt) {
+    const weights = [1 - noon, noon * (1 - evening), evening * (1 - darkness), darkness];
+    toneNames.forEach((tone, index) => scene.style.setProperty("--mix-" + tone, weights[index]));
+  }
+  if (skyBelt && layout.skyTile > 0) {
+    skyBelt.style.transform = "translateX(" + ((-32 * progress) % layout.skyTile) + "px)";
+  }
+  if (!desktopSea.matches) return;
+
+  const lunarRise = clampProgress((progress - .72) / .28);
+  placeSkyBody(sun, progress / .72, 28);
+  placeSkyBody(moon, (progress - .72) / .31, 22);
+  stars.style.opacity = darkness * .78;
+  stars.style.transform = 'rotate(' + lunarRise * 16 + 'deg)';
+  const drift = 'translateX(' + (-52 * progress) + 'px)';
+  cloud.style.transform = drift;
+  nightCloud.style.transform = drift;
+  cloud.style.opacity = 1 - darkness;
+  nightCloud.style.opacity = darkness;
+  glint.style.transform = 'translateX(' + (58 * progress) + 'px)';
+  glint.style.opacity = Math.max(1 - progress / .23, 1 - Math.abs(progress - .72) / .16, 0);
+}
+
+function sceneProgressAt(top) {
+  if (heldProgress !== null) return heldProgress;
+  const anchor = seaAnchor;
+  if (top === anchor.top) return anchor.progress;
+  if (top < anchor.top) return anchor.progress * clampProgress(top / anchor.top);
+  const remaining = Math.max(1, layout.distance - anchor.top);
+  return anchor.progress + (1 - anchor.progress) * clampProgress((top - anchor.top) / remaining);
+}
+
+function updateSea(top) {
+  const progress = reducedMotion.matches ? 0 : sceneProgressAt(top);
+  const phase = progress * 3;
+  if (phase === lastPhase) return;
+  lastPhase = phase;
+  updateSky(progress);
+  if (!desktopSea.matches) return;
+
+  const segment = Math.min(2, Math.floor(phase));
+  const { stops } = layout;
+  const offset = stops[segment] + (stops[segment + 1] - stops[segment]) * (phase - segment);
+  fin.style.transform = "translateX(" + offset + "px)";
+  waves.forEach((wave, index) => {
+    const drift = [105, 177, 400, 800][index] * progress;
+    wave.style.transform = "translateX(" + (-(drift % waveTiles[index])) + "px)";
+  });
+}
+
+function updateScrollBar(top) {
+  if (!daySections.length) return;
+  // ジャンプ先の見出しには上に 22px の余白がある。
+  const readingLine = top + layout.barHeight + 24;
+  const day = daySections.findLast(({ top: dayTop }) => dayTop <= readingLine) ?? daySections[0];
+  if (day === visibleDay) return;
+  visibleDay?.barLink.removeAttribute("aria-current");
+  day.barLink.setAttribute("aria-current", "date");
+  scrollDate.textContent = day.label;
+  visibleDay = day;
+}
+
+function measureLayout(top) {
+  const viewportTop = pageScroll.getBoundingClientRect().top;
+  const viewportHeight = pageScroll.clientHeight;
+  const distance = Math.max(1, pageScroll.scrollHeight - viewportHeight);
+  const width = pageScroll.clientWidth;
+  const gutter = (width - scheduleBody.offsetWidth) / 2;
+  const finWidth = fin.offsetWidth;
+  const barRect = scrollBar.getBoundingClientRect();
+  const slotRect = twitchSlot.getBoundingClientRect();
+  const barHeight = barRect.height;
+  const mastheadOffset = siteHeader.getBoundingClientRect().height - barHeight;
+  for (const day of daySections) day.top = day.panel.getBoundingClientRect().top - viewportTop + top;
+  // 開閉後の現在位置を基準にする。次のスクロールから新しい末尾へ進む。
+  if (heldProgress !== null) seaAnchor = { top, progress: heldProgress };
+  const horizon = viewportHeight * .39;
+  const skyOverlap = desktopSea.matches && waves[0].classList.contains("has-art") ? 42 : 0;
+  const skyTile = (horizon + skyOverlap) * skyRatio;
+  if (width !== layout.width || gutter !== layout.gutter || horizon !== layout.horizon
+      || barHeight !== layout.barHeight || finWidth !== layout.finWidth || skyTile !== layout.skyTile) lastPhase = undefined;
+  layout = { distance, width, gutter, finWidth, barHeight, horizon, skyTile,
+    stops: [width + finWidth, width - gutter + finWidth / 2, gutter + finWidth / 2, 0] };
+  heldProgress = null;
+  needsLayout = false;
+  scene.style.setProperty("--scene-height", viewportHeight + "px");
+  scene.style.setProperty("--bed-scale", viewportHeight);
+  scene.style.setProperty("--bed-width", width);
+  skyArt.style.setProperty("--sky-tile", skyTile + "px");
+  skyArt.style.setProperty("--sky-overlap", skyOverlap + "px");
+  pageScroll.style.setProperty("--scroll-bar-height", barHeight + "px");
+  pageScroll.style.setProperty("--masthead-offset", mastheadOffset + "px");
+  // ボタンのレイアウト位置から、帯中央までの差だけを移動量にする。
+  scrollBar.style.setProperty("--twitch-x", (barRect.left + barRect.width / 2 - slotRect.left - slotRect.width / 2) + "px");
+  scrollBar.style.setProperty("--twitch-y", (barRect.top + barHeight / 2 - slotRect.top - slotRect.height / 2) + "px");
+  scrollBar.classList.add("is-measured");
+}
+
+function invalidateLayout() {
+  if (detailAnimations.size) return;
+  needsLayout = true;
+  requestScrollUpdate();
+}
+
+const sceneResize = new ResizeObserver(invalidateLayout);
+sceneResize.observe(pageScroll);
+sceneResize.observe(scheduleBody);
+sceneResize.observe(scrollBar);
+sceneResize.observe(siteHeader);
+
+new IntersectionObserver(([entry]) => {
+  const stuck = !entry.isIntersecting && entry.boundingClientRect.bottom <= entry.rootBounds.top;
+  siteHeader.classList.toggle("is-stuck", stuck);
+  scrollTitle.inert = !stuck;
+  scrollDays.inert = !stuck;
+}, { root: pageScroll }).observe(byId("header-marker"));
+
+function requestScrollUpdate() {
+  if (scrollFrame) return;
+  scrollFrame = requestAnimationFrame(() => {
+    scrollFrame = 0;
+    const top = pageScroll.scrollTop;
+    if (needsLayout && !detailAnimations.size) measureLayout(top);
+    updateScrollBar(top);
+    updateSea(top);
+  });
+}
+pageScroll.addEventListener("scroll", requestScrollUpdate, { passive: true });
+reducedMotion.addEventListener("change", requestScrollUpdate);
+desktopSea.addEventListener("change", invalidateLayout);
+
+const localFile = location.protocol === "file:";
+const logo = byId("event-logo");
+const logoImage = logo.querySelector("img");
+logoImage.addEventListener("load", () => {
+  logo.firstElementChild.hidden = true;
+  logo.classList.add("has-image");
+  logoImage.hidden = false;
+});
+logoImage.src = "assets/logo.png";
+
+const artFolder = localFile && new URLSearchParams(location.search).get("test-assets") === "1"
+  ? "local/test-assets/" : "assets/";
+
+function readArt(name) {
+  return new Promise((resolve) => {
+    const image = new Image();
+    image.onload = () => resolve(image);
+    image.onerror = () => resolve(null);
+    image.src = artFolder + name + ".png";
+  });
+}
+
+let filterBank;
+function colorFilter(id, color) {
+  const svgElement = (tag) => document.createElementNS("http://www.w3.org/2000/svg", tag);
+  if (!filterBank) {
+    filterBank = svgElement("svg");
+    filterBank.setAttribute("aria-hidden", "true");
+    filterBank.style.cssText = "position:absolute;width:0;height:0";
+    scene.append(filterBank);
+  }
+  const filter = svgElement("filter");
+  filter.id = id;
+  filter.setAttribute("color-interpolation-filters", "sRGB");
+  const transfer = svgElement("feComponentTransfer");
+  ["R", "G", "B"].forEach((channel, index) => {
+    const fn = svgElement("feFunc" + channel);
+    fn.setAttribute("type", "linear");
+    fn.setAttribute("slope", parseInt(color.slice(1 + index * 2, 3 + index * 2), 16) / 255);
+    transfer.append(fn);
+  });
+  filter.append(transfer);
+  filterBank.append(filter);
+}
+
+function mountTexture(part, name, image) {
+  if (!image) return;
+  const texture = element("div", null, "sea-texture");
+  const palette = getComputedStyle(document.documentElement).getPropertyValue("--" + name + "-colors").trim().split(/\s+/);
+  const tint = TINT_ART[name] && palette.length === 4 && palette.every((color) => /^#[\da-f]{6}$/i.test(color));
+  const background = "url(" + JSON.stringify(image.src) + ")";
+  for (let index = 0; index < (tint ? toneNames.length : 1); index++) {
+    const layer = element("div", null, tint ? "art-layer art-tone" : "art-layer");
+    layer.style.backgroundImage = background;
+    if (tint) {
+      const id = "tint-" + name + "-" + index;
+      colorFilter(id, palette[index]);
+      layer.style.filter = "url(#" + id + ")";
+      layer.style.setProperty("--tone", "var(--mix-" + toneNames[index] + ", " + Number(index === 0) + ")");
+    }
+    texture.append(layer);
+  }
+  part.prepend(texture);
+  part.classList.add("has-art");
+  if (tint && !hasTintArt) {
+    hasTintArt = true;
+    lastPhase = undefined;
+    requestScrollUpdate();
+  }
+  return texture;
+}
+
+async function loadWave(wave, index) {
+  const name = "wave-" + (index + 1);
+  const legacy = ["wave-back", null, null, "wave-front"][index];
+  const [primary, foam] = await Promise.all([readArt(name), readArt(name + "-foam")]);
+  const art = primary ?? (legacy ? await readArt(legacy) : null);
+  const tile = art ?? foam;
+  if (tile) {
+    const height = parseFloat(getComputedStyle(wave).getPropertyValue("--art-height"));
+    const width = height * tile.naturalWidth / tile.naturalHeight;
+    waveTiles[index] = width;
+    wave.style.setProperty("--wave-width", width + "px");
+    wave.style.setProperty("--wave-tile", width);
+    wave.style.setProperty("--wave-height", height + "px");
+    lastPhase = undefined;
+    requestScrollUpdate();
+  }
+  mountTexture(wave, name, art);
+  if (art) scene.classList.add("has-wave-art");
+  if (art && index === 0) invalidateLayout();
+  if (foam) {
+    const layer = element("div", null, "sea-foam");
+    layer.style.backgroundImage = "url(" + JSON.stringify(foam.src) + ")";
+    wave.append(layer);
+  }
+}
+
+let loadedDesktopArt = false;
+function loadSeaAssets() {
+  if (!desktopSea.matches || loadedDesktopArt) return;
+  loadedDesktopArt = true;
+  waves.forEach(loadWave);
+  readArt("fin").then((image) => mountTexture(fin, "fin", image));
+}
+readArt("sky").then((image) => {
+  if (!image) return;
+  skyRatio = image.naturalWidth / image.naturalHeight;
+  skyBelt = mountTexture(skyArt, "sky", image);
+  scene.classList.add("has-sky-art");
+  invalidateLayout();
+});
+desktopSea.addEventListener("change", loadSeaAssets);
+loadSeaAssets();
+
+function loadLocalScript(filename) {
+  return new Promise((resolve, reject) => {
+    const script = document.createElement("script");
+    script.src = "local/" + filename;
+    script.onload = resolve;
+    script.onerror = () => reject(new Error(filename + " を読み込めません"));
+    document.head.append(script);
+  });
+}
+
+function paintSchedule(schedule) {
+  const openSlots = new Set();
+  const slotKey = (slot) => JSON.stringify([slot.from, slot.kind, slot.title, slot.name]);
+  const top = pageScroll.scrollTop;
+  if (daySections.length) {
+    heldProgress ??= sceneProgressAt(top);
+    for (const { slot, summary } of entries) {
+      const program = summary.parentElement;
+      if (program.open && !program.hasAttribute("data-closing")) openSlots.add(slotKey(slot));
+    }
+    for (const animation of detailAnimations.values()) {
+      animation.onfinish = null;
+      animation.cancel();
+    }
+    detailAnimations.clear();
+    entries.length = 0;
+    daySections.length = 0;
+    visibleDay = undefined;
+    for (const link of document.querySelectorAll("#day-links a, #scroll-days a")) link.remove();
+    byId("days").replaceChildren();
+  }
+
+  renderSchedule(schedule);
+  for (const { slot, summary } of entries) {
+    if (openSlots.has(slotKey(slot))) summary.parentElement.open = true;
+  }
+  updateMarkers();
+  pageScroll.scrollTop = top;
+  invalidateLayout();
+}
+
+const loadStatus = byId("load-status");
+async function showSchedule() {
+  if (localFile) {
+    await Promise.all([loadLocalScript("schedule-data.js"), loadLocalScript("preview-clock.js")]);
+    window.installSchedulePreview((now) => {
+      previewNow = now;
+      updateMarkers();
+    });
+    paintSchedule(readSchedule(window.localScheduleRows));
+    loadStatus.hidden = true;
+    return;
+  }
+
+  const cacheKey = "jaws-schedule:csv:v1:" + CSV_URL;
+  let cachedCsv;
+  try {
+    const raw = localStorage.getItem(cacheKey);
+    if (raw) {
+      paintSchedule(readSchedule(readCsv(raw)));
+      cachedCsv = raw;
+      loadStatus.hidden = true;
+    }
+  } catch {
+    // 保存が使えない場合も、新しいデータを取りにいく。
+  }
+
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 10000);
+  try {
+    if (!CSV_URL) throw new Error("CSV_URL が未設定です");
+    const response = await fetch(CSV_URL, { credentials: "omit", cache: "no-store", signal: controller.signal });
+    if (!response.ok) throw new Error("予定表を取得できません");
+    const freshCsv = await response.text();
+    if (freshCsv !== cachedCsv) paintSchedule(readSchedule(readCsv(freshCsv)));
+    try {
+      localStorage.setItem(cacheKey, freshCsv);
+    } catch {
+      // 保存できなくても、読み込んだ予定は表示する。
+    }
+    loadStatus.hidden = true;
+  } catch (error) {
+    if (!cachedCsv) throw error;
+    loadStatus.textContent = error instanceof MissingScheduleColumns
+      ? "CSV に必要な列がないため、前回の予定を表示しています。"
+      : "更新できなかったため、前回の予定を表示しています。";
+    loadStatus.hidden = false;
+  } finally {
+    clearTimeout(timeout);
+  }
+}
+
+showSchedule().catch((error) => {
+  console.error(error);
+  loadStatus.textContent = error instanceof MissingScheduleColumns
+    ? error.message
+    : "予定を読み込めませんでした。時間をおいて再読み込みしてください。";
+});
+setInterval(updateMarkers, 15000);
+
+</script>
+</body>
+</html>
