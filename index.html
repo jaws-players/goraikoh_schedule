@@ -79,7 +79,7 @@ const TINT_ART = { sky: true, "wave-1": true, "wave-2": true, "wave-3": true, "w
 * { box-sizing: border-box; }
 body, h1, h2, h3, p { margin: 0; }
 html, body { overflow: hidden; background: var(--sea); }
-#page-scroll { background: var(--paper); }
+#page-scroll { background: var(--sea); }
 #page-scroll { position: relative; isolation: isolate; height: 100vh; height: 100dvh; overflow-y: auto; overscroll-behavior-y: contain; overflow-anchor: none; scroll-padding-top: var(--scroll-bar-height, 0px); --masthead-viewport: min(var(--intro-viewport, 100vh), 100vh); --logo-width: clamp(112px, 62vh, 540px); }
 @supports (height: 100svh) {
   #page-scroll { --masthead-viewport: min(var(--intro-viewport, 100svh), 100svh); --logo-width: clamp(112px, 62svh, 540px); }
@@ -107,7 +107,9 @@ html, body { overflow: hidden; background: var(--sea); }
 /* 手前の波の下端中央を、同じ着色レイヤーの中で下方へ塗り広げる。 */
 .wave-4.has-art .sea-texture { height: var(--scene-height); }
 .wave-4 .art-layer::after { content: ""; position: absolute; top: var(--wave-height); left: 0; width: 1px; height: 1px; background: inherit; background-position: center bottom; background-repeat: no-repeat; transform: scale(calc(var(--bed-width, 1) + 2 * var(--wave-tile, 0)), var(--bed-scale, 1)); transform-origin: top left; }
-.sea-sky-art { position: absolute; inset: 0 0 auto; height: calc(39% + var(--sky-overlap, 0px)); overflow: hidden; --art-size: auto 100%; --art-repeat: repeat-x; }
+.sea-sky-art { position: absolute; inset: 0 0 auto; height: calc(39% + var(--sky-overlap, 0px)); overflow: hidden; --art-size: var(--sky-tile) 100%; --art-repeat: repeat-x; }
+/* PNG の半透明な右端を、着色前の空と同じ色で埋める。 */
+.sea-sky-art .art-layer { background-color: #f1f2f2; }
 .sea-sky-art .sea-texture { inset-inline: calc(-1 * var(--sky-tile, 0px)); }
 .sea-fin { --fin-width: 112px; position: absolute; top: calc(48% - 52px); left: calc(-1 * var(--fin-width)); width: var(--fin-width); height: 90px; transform: translateX(calc(100vw + var(--fin-width))); }
 .sea-fin::before { content: ""; position: absolute; inset: 0; background: #173e53; clip-path: polygon(0 100%, 15% 84%, 42% 37%, 68% 10%, 82% 4%, 76% 36%, 82% 70%, 100% 100%); }
@@ -234,7 +236,7 @@ footer { background: var(--sea); color: var(--cream); padding-block: 14px; font:
   .scroll-event { width: 100%; }
 }
 @media (max-width: 760px), (hover: none), (pointer: coarse) {
-  #page-scroll { background: linear-gradient(#ede0c7, #b6d7de); }
+  .schedule-backdrop { background: linear-gradient(#ede0c7, #b6d7de); }
   .sea-anchor { display: none; }
   main.wrap { background: var(--paper); }
 }
@@ -292,6 +294,7 @@ footer { background: var(--sea); color: var(--cream); padding-block: 14px; font:
     </div>
   </div>
 </header>
+<div class="schedule-backdrop">
 <main class="wrap">
   <div class="schedule-intro" id="schedule-intro">
     <div class="heading">
@@ -306,6 +309,7 @@ footer { background: var(--sea); color: var(--cream); padding-block: 14px; font:
   <div id="days"></div>
   <noscript>スケジュールを表示するにはJavaScriptを有効にしてください。</noscript>
 </main>
+</div>
 <footer><p class="wrap">JAWS PLAYERS 御来鮫</p></footer>
 </div>
 <script>
@@ -714,11 +718,15 @@ function updateSea(top) {
   });
 }
 
-function updateScrollBar(top) {
+function updateScrollBar() {
   if (!daySections.length) return;
-  // ジャンプ先の見出しには上に 22px の余白がある。
-  const readingLine = top + layout.barHeight + 24;
-  const day = daySections.findLast(({ top: dayTop }) => dayTop <= readingLine) ?? daySections[0];
+  // 帯と各日の位置を同じ座標系で比べる。ジャンプ先の余白は 22px。
+  const readingLine = scrollBar.getBoundingClientRect().bottom + 24;
+  let day = daySections[0];
+  for (const candidate of daySections) {
+    if (candidate.panel.getBoundingClientRect().top > readingLine) break;
+    day = candidate;
+  }
   if (day === visibleDay) return;
   visibleDay?.barLink.removeAttribute("aria-current");
   day.barLink.setAttribute("aria-current", "date");
@@ -727,7 +735,6 @@ function updateScrollBar(top) {
 }
 
 function measureLayout(top) {
-  const viewportTop = pageScroll.getBoundingClientRect().top;
   const viewportHeight = pageScroll.clientHeight;
   const introHeight = scheduleIntro.getBoundingClientRect().height;
   const distance = Math.max(1, pageScroll.scrollHeight - viewportHeight);
@@ -738,12 +745,11 @@ function measureLayout(top) {
   const slotRect = twitchSlot.getBoundingClientRect();
   const barHeight = barRect.height;
   const mastheadOffset = siteHeader.getBoundingClientRect().height - barHeight;
-  for (const day of daySections) day.top = day.panel.getBoundingClientRect().top - viewportTop + top;
   // 開閉後の現在位置を基準にする。次のスクロールから新しい末尾へ進む。
   if (heldProgress !== null) seaAnchor = { top, progress: heldProgress };
   const horizon = viewportHeight * .39;
   const skyOverlap = desktopSea.matches && waves[0].classList.contains("has-art") ? 42 : 0;
-  const skyTile = (horizon + skyOverlap) * skyRatio;
+  const skyTile = Math.round((horizon + skyOverlap) * skyRatio);
   if (width !== layout.width || gutter !== layout.gutter || horizon !== layout.horizon
       || barHeight !== layout.barHeight || finWidth !== layout.finWidth || skyTile !== layout.skyTile) lastPhase = undefined;
   layout = { distance, width, gutter, finWidth, barHeight, horizon, skyTile,
@@ -791,7 +797,7 @@ function requestScrollUpdate() {
     scrollFrame = 0;
     const top = pageScroll.scrollTop;
     if (needsLayout && !detailAnimations.size) measureLayout(top);
-    updateScrollBar(top);
+    updateScrollBar();
     updateSea(top);
   });
 }
