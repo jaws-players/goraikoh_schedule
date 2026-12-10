@@ -222,6 +222,7 @@ h2 { font-size: 1.32rem; color: var(--wine); }
 .info ul { margin: 5px 0 0; padding-left: 1.25em; }
 .info a { color: var(--sea); text-underline-offset: 3px; }
 footer { background: var(--sea); color: var(--cream); padding-block: 14px; font: 400 1.24rem var(--display); }
+.shore { display: none; }
 @media (max-width: 620px) {
   .details { gap: 3px 12px; }
   .dates { font-size: .91rem; }
@@ -239,9 +240,33 @@ footer { background: var(--sea); color: var(--cream); padding-block: 14px; font:
   .schedule-backdrop { background: linear-gradient(#ede0c7, #b6d7de); }
   .sea-anchor { display: none; }
   main.wrap { background: var(--paper); }
+  .shore { display: block; position: relative; overflow: hidden; height: 92px; background: #b6d7de; }
+  .shore .sea-fin {
+    inset: 10px auto auto 100%;
+    width: 62px;
+    height: 50px;
+    background: center / contain no-repeat;
+    transform: none;
+    animation: shore-swim 18s linear infinite paused;
+  }
+  .shore.is-visible .sea-fin { animation-play-state: running; }
+  .shore::after {
+    content: "";
+    position: absolute;
+    inset: 47px 0 0;
+    background: radial-gradient(ellipse 50% 100% at 50% 100%, #6da6b6 98%, transparent) 0 0 / 92px 9px repeat-x,
+                linear-gradient(#6da6b6, #548da2) 0 9px / 100% 100% no-repeat;
+  }
+}
+@keyframes shore-swim {
+  0% { transform: translateX(0); }
+  28% { transform: translateX(calc(-100vw / 3)) translateY(2px); }
+  56% { transform: translateX(calc(-200vw / 3)) translateY(-2px); }
+  84%, 100% { transform: translateX(calc(-100vw - 62px)); }
 }
 @media (prefers-reduced-motion: reduce) {
   .scroll-bar.is-measured :is(.twitch-slot .stream, .scroll-title, .scroll-days) { transition: none; }
+  .shore .sea-fin { left: 52%; transform: translateX(-50%); animation: none; }
 }
 </style>
 </head>
@@ -309,6 +334,7 @@ footer { background: var(--sea); color: var(--cream); padding-block: 14px; font:
   <div id="days"></div>
   <noscript>スケジュールを表示するにはJavaScriptを有効にしてください。</noscript>
 </main>
+<div class="shore" id="shore" aria-hidden="true"><div class="sea-fin"></div></div>
 </div>
 <footer><p class="wrap">JAWS PLAYERS 御来鮫</p></footer>
 </div>
@@ -826,6 +852,20 @@ function readArt(name) {
     image.src = artFolder + name + ".png";
   });
 }
+
+const shore = byId("shore");
+const shoreFin = shore.firstElementChild;
+let shoreFinRequested = false;
+new IntersectionObserver(([entry]) => {
+  shore.classList.toggle("is-visible", entry.isIntersecting);
+  if (!entry.isIntersecting || shoreFinRequested) return;
+  shoreFinRequested = true;
+  readArt("fin").then((image) => {
+    if (!image) return;
+    shoreFin.style.backgroundImage = "url(" + JSON.stringify(image.src) + ")";
+    shoreFin.classList.add("has-art");
+  });
+}, { root: pageScroll }).observe(shore);
 
 let filterBank;
 function colorFilter(id, color) {
