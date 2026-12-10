@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#005f85">
 <meta name="description" content="RTAイベント「JAWS PLAYERS 御来鮫」の配信スケジュール。2027年1月9日〜11日開催。走者名、ゲーム、カテゴリ、開始時刻を日別に掲載し、Twitchの配信先を案内します。">
 <title>JAWS PLAYERS 御来鮫 スケジュール</title>
 <link rel="canonical" href="https://jaws-players.github.io/goraikoh_schedule/">
@@ -73,11 +74,12 @@ const TINT_ART = { sky: true, "wave-1": true, "wave-2": true, "wave-3": true, "w
   --display: var(--body);
   font: 500 100%/1.65 var(--body);
   color: var(--ink);
-  background: var(--paper);
+  background: var(--sea);
 }
 * { box-sizing: border-box; }
 body, h1, h2, h3, p { margin: 0; }
-html, body { overflow: hidden; }
+html, body { overflow: hidden; background: var(--sea); }
+#page-scroll { background: var(--paper); }
 #page-scroll { position: relative; isolation: isolate; height: 100vh; height: 100dvh; overflow-y: auto; overscroll-behavior-y: contain; overflow-anchor: none; scroll-padding-top: var(--scroll-bar-height, 0px); --masthead-viewport: min(var(--intro-viewport, 100vh), 100vh); --logo-width: clamp(112px, 62vh, 540px); }
 @supports (height: 100svh) {
   #page-scroll { --masthead-viewport: min(var(--intro-viewport, 100svh), 100svh); --logo-width: clamp(112px, 62svh, 540px); }
@@ -132,6 +134,13 @@ header h1 { color: inherit; }
 .logo.has-image { border: 0; }
 header .logo { border-color: currentColor; }
 .logo img { display: block; width: 100%; height: 100%; min-height: 0; object-fit: contain; }
+@media (min-width: 900px) {
+  .logo {
+    /* 青い部分には日程・タイトル・上下の余白も残す。 */
+    --logo-height-budget: calc(var(--masthead-viewport) - var(--schedule-intro-height, 130px) - var(--scroll-bar-height, 50px) - 108px);
+    width: min(100%, calc(var(--logo-width) * 1.5), max(112px, calc(var(--logo-height-budget) * 1.875)));
+  }
+}
 .details { display: flex; align-items: center; justify-content: center; gap: 7px 17px; flex-wrap: wrap; margin-top: 10px; text-align: center; }
 .dates { font-weight: 800; }
 .stream { display: inline-flex; align-items: center; justify-content: center; min-height: 34px; color: var(--cream); background: var(--wine); padding: 4px 9px; border-radius: var(--control-radius); font-weight: 900; line-height: 1.2; text-decoration: none; }
@@ -163,6 +172,9 @@ h2 { font-size: 1.32rem; color: var(--wine); }
 .scroll-bar :focus-visible { outline-color: var(--cream); }
 .scroll-event { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: .88rem; }
 .scroll-days { display: flex; align-items: center; gap: 5px; min-height: 44px; font-size: .81rem; }
+.scroll-date-slot { display: grid; flex: none; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.scroll-date-slot > * { grid-area: 1 / 1; }
+.scroll-date-measure { visibility: hidden; }
 .scroll-days .day-link, .scroll-days .jump-now { padding-inline: 8px; }
 .scroll-days .day-link { inline-size: 40px; padding-inline: 2px; color: var(--cream); background: var(--sea); }
 .scroll-days .day-link:hover, .scroll-days [aria-current="date"] { background: var(--cream); border-color: var(--cream); color: var(--wine); }
@@ -171,6 +183,8 @@ h2 { font-size: 1.32rem; color: var(--wine); }
 .day-heading { color: var(--wine); text-align: center; font: 900 clamp(28px, 5vw, 45px)/1.15 var(--display); padding-bottom: 15px; border-bottom: 2px solid var(--wine); }
 .section-nav { font-size: .88rem; }
 :focus-visible { outline: 2px solid var(--sea); outline-offset: 2px; }
+#page-top:focus-visible { outline-color: var(--cream); }
+[data-pointer-jump]:focus { outline: none; }
 .sessions { --spine: 8rem; position: relative; list-style: none; padding: 0; margin: 13px 0 0; }
 .sessions::before { position: absolute; left: var(--spine); top: 13px; bottom: 14px; width: 2px; background: var(--sea); content: ""; }
 .session { position: relative; display: grid; grid-template-columns: var(--spine) minmax(0, 1fr); gap: 0 17px; align-items: start; margin-top: 8px; overflow-wrap: anywhere; }
@@ -272,7 +286,7 @@ footer { background: var(--sea); color: var(--cream); padding-block: 14px; font:
         </span>
       </div>
       <nav class="scroll-days" id="scroll-days" aria-label="表示中の日付と日付移動" inert>
-        <strong id="scroll-date"></strong>
+        <span class="scroll-date-slot"><strong id="scroll-date"></strong></span>
         <button class="jump-now" type="button" hidden>いまここ</button>
       </nav>
     </div>
@@ -405,7 +419,15 @@ function navigationLink(label, targetId) {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     const target = byId(targetId);
-    moveTo(target, targetId === "page-top" ? target : target.firstElementChild);
+    const heading = targetId === "page-top" ? target : target.firstElementChild;
+    const pointer = event.detail > 0 || Boolean(event.pointerType);
+    if (pointer && !heading.hasAttribute("data-pointer-jump")) {
+      heading.setAttribute("data-pointer-jump", "");
+      heading.addEventListener("blur", () => heading.removeAttribute("data-pointer-jump"), { once: true });
+    } else if (!pointer) {
+      heading.removeAttribute("data-pointer-jump");
+    }
+    moveTo(target, heading);
   });
   return link;
 }
@@ -499,6 +521,9 @@ function renderSchedule(schedule) {
     const barLink = navigationLink(date, panel.id);
     barLink.setAttribute("aria-label", label + "へ移動");
     scrollDays.insertBefore(barLink, scrollDays.querySelector(".jump-now"));
+    const dateMeasure = element("strong", label, "scroll-date-measure");
+    dateMeasure.setAttribute("aria-hidden", "true");
+    scrollDate.parentElement.append(dateMeasure);
     daySections.push({ panel, barLink, label });
 
     const list = element("ol", null, "sessions");
@@ -917,7 +942,7 @@ function paintSchedule(schedule) {
     entries.length = 0;
     daySections.length = 0;
     visibleDay = undefined;
-    for (const link of document.querySelectorAll("#day-links a, #scroll-days a")) link.remove();
+    for (const item of document.querySelectorAll("#day-links a, #scroll-days a, .scroll-date-measure")) item.remove();
     byId("days").replaceChildren();
   }
 
