@@ -78,7 +78,10 @@ const TINT_ART = { sky: true, "wave-1": true, "wave-2": true, "wave-3": true, "w
 * { box-sizing: border-box; }
 body, h1, h2, h3, p { margin: 0; }
 html, body { overflow: hidden; }
-#page-scroll { position: relative; height: 100vh; height: 100dvh; overflow-y: auto; overscroll-behavior-y: contain; overflow-anchor: none; scroll-padding-top: var(--scroll-bar-height, 0px); }
+#page-scroll { position: relative; height: 100vh; height: 100dvh; overflow-y: auto; overscroll-behavior-y: contain; overflow-anchor: none; scroll-padding-top: var(--scroll-bar-height, 0px); --masthead-viewport: min(var(--intro-viewport, 100vh), 100vh); --logo-width: clamp(112px, 62vh, 540px); }
+@supports (height: 100svh) {
+  #page-scroll { --masthead-viewport: min(var(--intro-viewport, 100svh), 100svh); --logo-width: clamp(112px, 62svh, 540px); }
+}
 [hidden] { display: none !important; }
 .sea-anchor { position: sticky; top: 0; z-index: 0; height: 0; pointer-events: none; }
 .sea-scene { position: absolute; inset: 0 0 auto; height: var(--scene-height, 100vh); overflow: hidden; background: linear-gradient(var(--fallback-dawn, #f4d1a0) 0 35%, #9ac5c8 42%, #43879a 49%); }
@@ -122,10 +125,10 @@ html, body { overflow: hidden; }
 main, footer { position: relative; }
 .wrap { width: min(1056px, 100%); margin: auto; padding-inline: clamp(14px, 4vw, 44px); }
 header { position: sticky; top: calc(-1 * var(--masthead-offset, 100vh)); z-index: 2; background: #005f85; color: var(--cream); }
-.masthead { padding-block: clamp(18px, 4vw, 42px) clamp(18px, 3vw, 30px); }
+.masthead { display: grid; align-content: center; min-height: max(0px, calc(var(--masthead-viewport) - var(--schedule-intro-height, 130px) - var(--scroll-bar-height, 0px))); padding-block: 18px; }
 h1 { display: grid; justify-items: center; gap: 5px; border-radius: 12px; font: 900 clamp(.88rem, 2vw, 1.12rem)/1.3 var(--display); color: var(--wine); text-align: center; }
 header h1 { color: inherit; }
-.logo { display: grid; place-items: center; width: min(100%, 540px); aspect-ratio: 15 / 8; border: 2px dashed var(--wine); border-radius: 20px; font: 700 .9rem var(--body); }
+.logo { display: grid; place-items: center; width: min(100%, var(--logo-width)); aspect-ratio: 15 / 8; border: 2px dashed var(--wine); border-radius: 20px; font: 700 .9rem var(--body); }
 .logo.has-image { border: 0; }
 header .logo { border-color: currentColor; }
 .logo img { display: block; width: 100%; height: 100%; min-height: 0; object-fit: contain; }
@@ -133,7 +136,8 @@ header .logo { border-color: currentColor; }
 .dates { font-weight: 800; }
 .stream { display: inline-flex; align-items: center; justify-content: center; min-height: 34px; color: var(--cream); background: var(--wine); padding: 4px 9px; border-radius: var(--control-radius); font-weight: 900; line-height: 1.2; text-decoration: none; }
 .stream:hover { text-decoration: underline; text-underline-offset: .2em; }
-main.wrap { width: min(1056px, calc(100% - 20px)); padding-block: 22px 36px; min-height: 50vh; background: rgb(246 238 219 / .84); }
+main.wrap { width: min(1056px, calc(100% - 20px)); padding-block: 0 36px; min-height: 50vh; background: rgb(246 238 219 / .84); }
+.schedule-intro { padding-block: 22px 12px; }
 .heading { display: flex; flex-wrap: wrap; align-items: baseline; gap: 3px 15px; }
 h2 { font-size: 1.32rem; color: var(--wine); }
 .heading p { color: var(--sea); font-size: .92rem; font-weight: 700; }
@@ -273,14 +277,16 @@ footer { background: var(--sea); color: var(--cream); padding-block: 14px; font:
   </div>
 </header>
 <main class="wrap">
-  <div class="heading">
-    <h2 id="schedule-title">スケジュール</h2>
-    <p>時刻は日本時間(JST)・進行により前後することがあります</p>
+  <div class="schedule-intro" id="schedule-intro">
+    <div class="heading">
+      <h2 id="schedule-title">スケジュール</h2>
+      <p>時刻は日本時間(JST)・進行により前後することがあります</p>
+    </div>
+    <p id="load-status" role="status">スケジュールを読み込み中…</p>
+    <nav class="day-links" id="day-links" aria-label="日付に移動" hidden>
+      <button class="jump-now" type="button" hidden>いまここ</button>
+    </nav>
   </div>
-  <p id="load-status" role="status">スケジュールを読み込み中…</p>
-  <nav class="day-links" id="day-links" aria-label="日付に移動" hidden>
-    <button class="jump-now" type="button" hidden>いまここ</button>
-  </nav>
   <div id="days"></div>
   <noscript>スケジュールを表示するにはJavaScriptを有効にしてください。</noscript>
 </main>
@@ -373,6 +379,7 @@ const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 const pageScroll = byId("page-scroll");
 const scrollBar = byId("scroll-bar");
 const siteHeader = byId("site-header");
+const scheduleIntro = byId("schedule-intro");
 const twitchSlot = byId("twitch-slot");
 const scrollTitle = byId("scroll-title");
 const scrollDays = byId("scroll-days");
@@ -695,6 +702,7 @@ function updateScrollBar(top) {
 function measureLayout(top) {
   const viewportTop = pageScroll.getBoundingClientRect().top;
   const viewportHeight = pageScroll.clientHeight;
+  const introHeight = scheduleIntro.getBoundingClientRect().height;
   const distance = Math.max(1, pageScroll.scrollHeight - viewportHeight);
   const width = pageScroll.clientWidth;
   const gutter = (width - scheduleBody.offsetWidth) / 2;
@@ -722,6 +730,8 @@ function measureLayout(top) {
   skyArt.style.setProperty("--sky-overlap", skyOverlap + "px");
   pageScroll.style.setProperty("--scroll-bar-height", barHeight + "px");
   pageScroll.style.setProperty("--masthead-offset", mastheadOffset + "px");
+  pageScroll.style.setProperty("--intro-viewport", viewportHeight + "px");
+  pageScroll.style.setProperty("--schedule-intro-height", introHeight + "px");
   // ボタンのレイアウト位置から、帯中央までの差だけを移動量にする。
   scrollBar.style.setProperty("--twitch-x", (barRect.left + barRect.width / 2 - slotRect.left - slotRect.width / 2) + "px");
   scrollBar.style.setProperty("--twitch-y", (barRect.top + barHeight / 2 - slotRect.top - slotRect.height / 2) + "px");
@@ -739,6 +749,7 @@ sceneResize.observe(pageScroll);
 sceneResize.observe(scheduleBody);
 sceneResize.observe(scrollBar);
 sceneResize.observe(siteHeader);
+sceneResize.observe(scheduleIntro);
 
 new IntersectionObserver(([entry]) => {
   const stuck = !entry.isIntersecting && entry.boundingClientRect.bottom <= entry.rootBounds.top;
