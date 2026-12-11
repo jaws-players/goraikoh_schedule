@@ -57,6 +57,7 @@ const TINT_ART = { sky: true, "wave-1": true, "wave-2": true, "wave-3": true, "w
 :root {
   color-scheme: light;
   --sea: #005f85;
+  --shore-height: 72px;
   --paper: #f6eedb;
   --cream: #f7fecd;
   --card: #fffaf0;
@@ -132,9 +133,7 @@ header { position: sticky; top: calc(-1 * var(--masthead-offset, 100vh)); z-inde
 .masthead { display: grid; align-content: center; min-height: max(0px, calc(var(--masthead-viewport) - var(--schedule-intro-height, 130px) - var(--scroll-bar-height, 0px))); padding-block: 18px; }
 h1 { display: grid; justify-items: center; gap: 5px; border-radius: 12px; font: 900 clamp(.88rem, 2vw, 1.12rem)/1.3 var(--display); color: var(--wine); text-align: center; }
 header h1 { color: inherit; }
-.logo { display: grid; place-items: center; width: min(100%, var(--logo-width)); aspect-ratio: 15 / 8; border: 2px dashed var(--wine); border-radius: 20px; font: 700 .9rem var(--body); }
-.logo.has-image { border: 0; }
-header .logo { border-color: currentColor; }
+.logo { display: grid; place-items: center; width: min(100%, var(--logo-width)); aspect-ratio: 15 / 8; }
 .logo img { display: block; width: 100%; height: 100%; min-height: 0; object-fit: contain; }
 @media (min-width: 900px) {
   .logo {
@@ -230,43 +229,41 @@ footer { background: var(--sea); color: var(--cream); padding-block: 14px; font:
   .sessions { --spine: 5.25rem; }
   .session { gap: 0 9px; }
   .program, .support .program { padding-inline: 8px; }
-  .program-title { font-size: 1rem; }
+  .program-title { font-size: 1.15rem; }
   .session time { font-size: 1.23rem; }
   .support time { font-size: .7rem; }
   .people { flex-direction: column; align-items: flex-start; gap: 2px; }
   .scroll-event { width: 100%; }
 }
 @media (max-width: 760px), (hover: none), (pointer: coarse) {
+  #page-scroll { padding-bottom: var(--shore-height); scroll-padding-bottom: var(--shore-height); }
   .schedule-backdrop { background: linear-gradient(#ede0c7, #b6d7de); }
   .sea-anchor { display: none; }
   main.wrap { background: var(--paper); }
-  .shore { display: block; position: relative; overflow: hidden; height: 92px; background: #b6d7de; }
+  .shore { display: block; position: fixed; inset: auto 0 0; z-index: 1; height: var(--shore-height); overflow: hidden; pointer-events: none; }
+  .shore-wave { position: absolute; inset: var(--crest) 0 auto; height: 60px; margin-inline: -110px 0; }
+  .shore-wave:nth-child(1) { --crest: 18px; --fallback: #9ac5c8; }
+  .shore-wave:nth-child(2) { --crest: 24px; --fallback: #7eb0ba; }
+  .shore-wave:nth-child(4) { --crest: 31px; --fallback: #679eac; }
+  .shore-wave:nth-child(5) { --crest: 39px; --fallback: #568ca2; }
+  .shore-wave:not(.has-art) {
+    background: radial-gradient(ellipse 50% 100% at 50% 100%, var(--fallback) 98%, transparent) 0 0 / 86px 9px repeat-x,
+                linear-gradient(var(--fallback), var(--fallback)) 0 9px / 100% 100% no-repeat;
+  }
+  .shore-wave .art-layer { --art-size: var(--shore-tile) 60px; --art-repeat: repeat-x; }
+  .shore-wave .art-layer:nth-child(2) { opacity: var(--shore-noon, 0); }
+  .shore-wave .art-layer:nth-child(3) { opacity: var(--shore-evening, 0); }
+  .shore-wave .art-layer:nth-child(4) { opacity: var(--shore-night, 0); }
   .shore .sea-fin {
-    inset: 10px auto auto 100%;
-    width: 62px;
-    height: 50px;
+    inset: 4px auto auto 0;
+    width: 58px;
+    height: 46px;
     background: center / contain no-repeat;
-    transform: none;
-    animation: shore-swim 18s linear infinite paused;
+    transform: translateX(calc(84vw - 29px));
   }
-  .shore.is-visible .sea-fin { animation-play-state: running; }
-  .shore::after {
-    content: "";
-    position: absolute;
-    inset: 47px 0 0;
-    background: radial-gradient(ellipse 50% 100% at 50% 100%, #6da6b6 98%, transparent) 0 0 / 92px 9px repeat-x,
-                linear-gradient(#6da6b6, #548da2) 0 9px / 100% 100% no-repeat;
-  }
-}
-@keyframes shore-swim {
-  0% { transform: translateX(0); }
-  28% { transform: translateX(calc(-100vw / 3)) translateY(2px); }
-  56% { transform: translateX(calc(-200vw / 3)) translateY(-2px); }
-  84%, 100% { transform: translateX(calc(-100vw - 62px)); }
 }
 @media (prefers-reduced-motion: reduce) {
   .scroll-bar.is-measured :is(.twitch-slot .stream, .scroll-title, .scroll-days) { transition: none; }
-  .shore .sea-fin { left: 52%; transform: translateX(-50%); animation: none; }
 }
 </style>
 </head>
@@ -297,7 +294,7 @@ footer { background: var(--sea); color: var(--cream); padding-block: 14px; font:
 <header id="site-header">
   <div class="wrap masthead">
     <h1 id="page-top" aria-labelledby="event-name" tabindex="-1">
-      <span class="logo" id="event-logo"><span aria-hidden="true">LOGO</span><img alt="JAWS PLAYERS 御来鮫" hidden></span>
+      <span class="logo"><img id="event-logo" alt="JAWS PLAYERS 御来鮫" hidden></span>
       <span id="event-name">JAWS PLAYERS 御来鮫</span>
     </h1>
     <div class="details">
@@ -334,9 +331,13 @@ footer { background: var(--sea); color: var(--cream); padding-block: 14px; font:
   <div id="days"></div>
   <noscript>スケジュールを表示するにはJavaScriptを有効にしてください。</noscript>
 </main>
-<div class="shore" id="shore" aria-hidden="true"><div class="sea-fin"></div></div>
 </div>
 <footer><p class="wrap">JAWS PLAYERS 御来鮫</p></footer>
+</div>
+<div class="shore" id="shore" aria-hidden="true">
+  <div class="shore-wave"></div><div class="shore-wave"></div>
+  <div class="sea-fin"></div>
+  <div class="shore-wave"></div><div class="shore-wave"></div>
 </div>
 <script>
 "use strict";
@@ -687,10 +688,16 @@ function placeSkyBody(body, progress, radius) {
   body.style.transform = "translate(" + (x - radius) + "px," + (y - radius) + "px)";
 }
 
+function daylightMix(progress) {
+  return [
+    clampProgress((progress - .12) / .23),
+    clampProgress((progress - .49) / .23),
+    clampProgress((progress - .72) / .20)
+  ];
+}
+
 function updateSky(progress) {
-  const noon = clampProgress((progress - .12) / .23);
-  const evening = clampProgress((progress - .49) / .23);
-  const darkness = clampProgress((progress - .72) / .20);
+  const [noon, evening, darkness] = daylightMix(progress);
   daylight.style.opacity = noon;
   sunset.style.opacity = evening;
   night.style.opacity = darkness;
@@ -824,7 +831,8 @@ function requestScrollUpdate() {
     const top = pageScroll.scrollTop;
     if (needsLayout && !detailAnimations.size) measureLayout(top);
     updateScrollBar();
-    updateSea(top);
+    if (desktopSea.matches) updateSea(top);
+    else updateShore(top);
   });
 }
 pageScroll.addEventListener("scroll", requestScrollUpdate, { passive: true });
@@ -832,11 +840,8 @@ reducedMotion.addEventListener("change", requestScrollUpdate);
 desktopSea.addEventListener("change", invalidateLayout);
 
 const localFile = location.protocol === "file:";
-const logo = byId("event-logo");
-const logoImage = logo.querySelector("img");
+const logoImage = byId("event-logo");
 logoImage.addEventListener("load", () => {
-  logo.firstElementChild.hidden = true;
-  logo.classList.add("has-image");
   logoImage.hidden = false;
 });
 logoImage.src = "assets/logo.png";
@@ -854,18 +859,78 @@ function readArt(name) {
 }
 
 const shore = byId("shore");
-const shoreFin = shore.firstElementChild;
-let shoreFinRequested = false;
-new IntersectionObserver(([entry]) => {
-  shore.classList.toggle("is-visible", entry.isIntersecting);
-  if (!entry.isIntersecting || shoreFinRequested) return;
-  shoreFinRequested = true;
+const shoreFin = shore.querySelector(".sea-fin");
+const shoreWaves = [...shore.querySelectorAll(".shore-wave")];
+const shoreTiles = shoreWaves.map(() => 86);
+let shoreArtRequested = false;
+
+function updateShore(top) {
+  const progress = reducedMotion.matches ? 0 : sceneProgressAt(top);
+  const [noon, evening, darkness] = daylightMix(progress);
+  const x = layout.width * (.84 - .68 * progress) - 29;
+  shoreFin.style.transform = "translateX(" + x + "px)";
+  shore.style.setProperty("--shore-noon", noon);
+  shore.style.setProperty("--shore-evening", evening);
+  shore.style.setProperty("--shore-night", darkness);
+  shoreWaves.forEach((wave, index) => {
+    const drift = (progress * [22, 34, 49, 68][index]) % shoreTiles[index];
+    wave.style.transform = "translateX(" + drift + "px)";
+  });
+}
+
+function shoreWaveImages(image, name, width, height) {
+  const colors = getComputedStyle(document.documentElement).getPropertyValue("--" + name + "-colors").trim().split(/\s+/);
+  if (!TINT_ART[name] || colors.length !== 4 || !colors.every((color) => /^#[\da-f]{6}$/i.test(color))) return [image.src];
+  const canvas = document.createElement("canvas");
+  canvas.width = width;
+  canvas.height = height;
+  const context = canvas.getContext("2d");
+  if (!context) return [image.src];
+  context.drawImage(image, 0, 0, width, height);
+  const frame = context.getImageData(0, 0, width, height);
+  const source = frame.data.slice();
+  return colors.map((color) => {
+    const tint = [1, 3, 5].map((offset) => parseInt(color.slice(offset, offset + 2), 16) / 255);
+    for (let i = 0; i < source.length; i += 4) {
+      for (let channel = 0; channel < 3; channel++) frame.data[i + channel] = source[i + channel] * tint[channel];
+    }
+    context.putImageData(frame, 0, 0);
+    return canvas.toDataURL("image/png");
+  });
+}
+
+function loadShoreArt() {
+  if (desktopSea.matches || shoreArtRequested) return;
+  shoreArtRequested = true;
   readArt("fin").then((image) => {
     if (!image) return;
     shoreFin.style.backgroundImage = "url(" + JSON.stringify(image.src) + ")";
     shoreFin.classList.add("has-art");
   });
-}, { root: pageScroll }).observe(shore);
+  shoreWaves.forEach(async (wave, index) => {
+    const name = "wave-" + (index + 1);
+    const image = await readArt(name);
+    if (!image) return;
+    const height = 60;
+    const width = Math.max(1, Math.round(height * image.naturalWidth / image.naturalHeight));
+    let urls;
+    try {
+      urls = shoreWaveImages(image, name, width, height);
+    } catch {
+      urls = [image.src];
+    }
+    for (const url of urls) {
+      const layer = element("div", null, "art-layer");
+      layer.style.backgroundImage = "url(" + JSON.stringify(url) + ")";
+      wave.append(layer);
+    }
+    shoreTiles[index] = width;
+    wave.style.setProperty("--shore-tile", width + "px");
+    wave.classList.add("has-art");
+  });
+}
+desktopSea.addEventListener("change", loadShoreArt);
+loadShoreArt();
 
 let filterBank;
 function colorFilter(id, color) {
