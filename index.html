@@ -247,7 +247,12 @@ footer { background: var(--sea); color: var(--cream); padding-block: 14px; font:
   .session time { font-size: 1.23rem; }
   .support time { font-size: .7rem; }
   .people { flex-direction: column; align-items: flex-start; gap: 2px; }
-  .scroll-event { width: 100%; }
+  .scroll-bar .wrap { display: grid; grid-template-columns: minmax(0, 1fr); row-gap: 6px; }
+  .scroll-event { min-width: 0; }
+  .scroll-title { min-width: 0; overflow-wrap: anywhere; }
+  .twitch-slot { flex: none; }
+  .scroll-days { min-width: 0; }
+  .scroll-days .jump-now { background: var(--sea); color: var(--cream); }
 }
 @media (max-width: 360px) {
   .scroll-title { display: none; }
