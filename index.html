@@ -52,7 +52,10 @@ const CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQqvGRUwLdy6rLC
 // カラー素材は false にすると元の色で表示する。泡は常に元の色。
 const TINT_ART = { sky: true, "wave-1": true, "wave-2": true, "wave-3": true, "wave-4": true, fin: true };
 </script>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&amp;display=swap">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&amp;display=swap"
+      media="print" onload="this.media = 'all'">
 <style>
 :root {
   color-scheme: light;
@@ -134,7 +137,8 @@ header { position: sticky; top: calc(-1 * var(--masthead-offset, 100vh)); z-inde
 h1 { display: grid; justify-items: center; gap: 5px; border-radius: 12px; font: 900 clamp(.88rem, 2vw, 1.12rem)/1.3 var(--display); color: var(--wine); text-align: center; }
 header h1 { color: inherit; }
 .logo { display: grid; place-items: center; width: min(100%, var(--logo-width)); aspect-ratio: 15 / 8; }
-.logo img { display: block; width: 100%; height: 100%; min-height: 0; object-fit: contain; }
+.logo picture, .logo img { display: block; width: 100%; height: 100%; min-height: 0; }
+.logo img { object-fit: contain; }
 @media (min-width: 900px) {
   .logo {
     /* 青い部分には日程・タイトル・上下の余白も残す。 */
@@ -150,6 +154,11 @@ main.wrap { width: min(1056px, calc(100% - 20px)); padding-block: 0 36px; min-he
 .schedule-intro { padding-block: 22px 12px; }
 .heading { display: flex; flex-wrap: wrap; align-items: baseline; gap: 3px 15px; }
 h2 { font-size: 1.32rem; color: var(--wine); }
+.schedule-update { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 9px; margin-top: 6px; font-size: .79rem; color: var(--sea); }
+.schedule-update .day-link { min-height: 32px; }
+.schedule-update a { color: inherit; font-weight: 800; }
+.schedule-notices { border-inline-start: 3px solid var(--wine); background: var(--card); margin-block: 8px; padding: 5px 10px; white-space: pre-wrap; overflow-wrap: anywhere; }
+#schedule-diagnostic { font-size: .8rem; overflow-wrap: anywhere; color: var(--wine); }
 .heading p { color: var(--sea); font-size: .92rem; font-weight: 700; }
 .day-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 9px; margin-top: 10px; }
 #day-links { justify-content: flex-start; }
@@ -241,25 +250,32 @@ footer { background: var(--sea); color: var(--cream); padding-block: 14px; font:
   .sea-anchor { display: none; }
   main.wrap { background: var(--paper); }
   .shore { display: block; position: fixed; inset: auto 0 0; z-index: 1; height: var(--shore-height); overflow: hidden; pointer-events: none; }
+  .shore::before { content: ""; position: absolute; inset: auto 0 0; height: 14px; background: #568ca2; }
   .shore-wave { position: absolute; inset: var(--crest) 0 auto; height: 60px; margin-inline: -110px 0; }
   .shore-wave:nth-child(1) { --crest: 18px; --fallback: #9ac5c8; }
   .shore-wave:nth-child(2) { --crest: 24px; --fallback: #7eb0ba; }
-  .shore-wave:nth-child(4) { --crest: 31px; --fallback: #679eac; }
-  .shore-wave:nth-child(5) { --crest: 39px; --fallback: #568ca2; }
+  .shore-wave:nth-child(4) { --crest: 26px; --fallback: #679eac; }
+  .shore-wave:nth-child(5) { --crest: 51px; --fallback: #568ca2; }
   .shore-wave:not(.has-art) {
     background: radial-gradient(ellipse 50% 100% at 50% 100%, var(--fallback) 98%, transparent) 0 0 / 86px 9px repeat-x,
                 linear-gradient(var(--fallback), var(--fallback)) 0 9px / 100% 100% no-repeat;
   }
-  .shore-wave .art-layer { --art-size: var(--shore-tile) 60px; --art-repeat: repeat-x; }
-  .shore-wave .art-layer:nth-child(2) { opacity: var(--shore-noon, 0); }
-  .shore-wave .art-layer:nth-child(3) { opacity: var(--shore-evening, 0); }
-  .shore-wave .art-layer:nth-child(4) { opacity: var(--shore-night, 0); }
+  .shore-wave .art-layer { --art-size: var(--shore-tile) auto; --art-repeat: repeat-x; }
+  .shore-wave .shore-mask {
+    -webkit-mask: var(--shore-image) 0 0 / var(--shore-tile) auto repeat-x;
+    mask: var(--shore-image) 0 0 / var(--shore-tile) auto repeat-x;
+    mask-mode: alpha;
+  }
+  .shore-tone { position: absolute; inset: 0; }
+  .shore-tone:nth-child(2) { opacity: var(--shore-noon, 0); }
+  .shore-tone:nth-child(3) { opacity: var(--shore-evening, 0); }
+  .shore-tone:nth-child(4) { opacity: var(--shore-night, 0); }
   .shore .sea-fin {
-    inset: 4px auto auto 0;
-    width: 58px;
-    height: 46px;
+    inset: 23px auto auto 0;
+    width: 42px;
+    height: 34px;
     background: center / contain no-repeat;
-    transform: translateX(calc(84vw - 29px));
+    transform: translateX(calc(84vw - 50%));
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -294,7 +310,12 @@ footer { background: var(--sea); color: var(--cream); padding-block: 14px; font:
 <header id="site-header">
   <div class="wrap masthead">
     <h1 id="page-top" aria-labelledby="event-name" tabindex="-1">
-      <span class="logo"><img id="event-logo" alt="JAWS PLAYERS 御来鮫" hidden></span>
+      <span class="logo"><picture>
+        <source type="image/webp" srcset="assets/logo-800.webp 800w, assets/logo-1600.webp 1600w"
+                sizes="(min-width: 900px) min(810px, 93vh), min(540px, 92vw, 62vh)">
+        <img src="assets/logo-800.png" width="800" height="427" fetchpriority="high"
+             alt="JAWS PLAYERS 御来鮫" onerror="this.hidden = true">
+      </picture></span>
       <span id="event-name">JAWS PLAYERS 御来鮫</span>
     </h1>
     <div class="details">
@@ -323,7 +344,13 @@ footer { background: var(--sea); color: var(--cream); padding-block: 14px; font:
       <h2 id="schedule-title">スケジュール</h2>
       <p>時刻は日本時間(JST)・進行により前後することがあります</p>
     </div>
-    <p id="load-status" role="status">スケジュールを読み込み中…</p>
+    <div class="schedule-update" id="schedule-update" hidden>
+      <p id="load-status" role="status"></p>
+      <button class="day-link" id="refresh-schedule" type="button">更新</button>
+      <a id="schedule-twitch" href="https://www.twitch.tv/jaws_players" hidden>Twitchで配信を見る</a>
+    </div>
+    <div class="schedule-notices" id="schedule-notices" aria-live="polite" hidden></div>
+    <p id="schedule-diagnostic" hidden></p>
     <nav class="day-links" id="day-links" aria-label="日付に移動" hidden>
       <button class="jump-now" type="button" hidden>いまここ</button>
     </nav>
@@ -339,80 +366,12 @@ footer { background: var(--sea); color: var(--cream); padding-block: 14px; font:
   <div class="sea-fin"></div>
   <div class="shore-wave"></div><div class="shore-wave"></div>
 </div>
+<script src="data/schedule-data.js"></script>
 <script>
 "use strict";
 
 const byId = (id) => document.getElementById(id);
-const dayMs = 86400000;
-const jstOffset = 9 * 3600000;
-const eventYear = 2027;
-const eventDays = [9, 10, 11].map((date) => Date.UTC(eventYear, 0, date) - jstOffset);
-const weekdays = "日月火水木金土";
-const dayFormatter = new Intl.DateTimeFormat("ja-JP", { timeZone: "Asia/Tokyo", month: "numeric", day: "numeric" });
-
-function clockMs(time) {
-  const parts = /^([01]\d|2[0-3]):([0-5]\d)$/.exec(time);
-  if (!parts) throw new Error("不正な時刻");
-  return (Number(parts[1]) * 60 + Number(parts[2])) * 60000;
-}
-
-function readCsv(source) {
-  const rows = [];
-  const input = source.replace(/^\uFEFF/, "");
-  let row = [], field = "", quoted = false, closed = false;
-  for (let i = 0; i <= input.length; i++) {
-    const char = input[i];
-    if (quoted) {
-      if (char === '"' && input[i + 1] === '"') {
-        field += '"';
-        i++;
-      } else if (char === '"') {
-        quoted = false;
-        closed = true;
-      } else if (char === undefined) {
-        throw new Error("閉じていない引用符");
-      } else {
-        field += char;
-      }
-    } else if (char === "," || char === "\r" || char === "\n" || char === undefined) {
-      row.push(field);
-      field = "";
-      closed = false;
-      if (char !== ",") {
-        if (row.some((cell) => cell.trim())) rows.push(row);
-        row = [];
-        if (char === "\r" && input[i + 1] === "\n") i++;
-      }
-    } else if (char === '"' && !field && !closed) {
-      quoted = true;
-    } else if (char === '"' || (closed && char.trim())) {
-      throw new Error("不正な引用符");
-    } else if (!closed) {
-      field += char;
-    }
-  }
-  return rows;
-}
-
-class MissingScheduleColumns extends Error {}
-
-function readSchedule([header, ...rows]) {
-  const fields = ["day", "kind", "start", "end", "name", "title", "style", "hardware", "est", "setup"];
-  const columns = header?.map((cell) => cell.trim()) ?? [];
-  if (!fields.every((field) => columns.includes(field))) throw new MissingScheduleColumns("CSV に必要な列がありません。");
-  return rows.map((row) => {
-    if (row.length !== columns.length) throw new Error("列数が一致しません");
-    const slot = Object.fromEntries([...fields, "description", "links"].map((field) => [field, row[columns.indexOf(field)] || ""]));
-    const date = /^(1\/(?:9|10|11))(?:[（(][日月火水木金土][）)])?$/.exec(slot.day);
-    if (!date || (!slot.title && slot.kind !== "運営枠") || !["採用", "運営枠", "時間外"].includes(slot.kind)) throw new Error("枠のデータを確認してください");
-    const day = eventDays.find((day) => dayFormatter.format(day) === date[1]);
-    slot.start = slot.start.padStart(5, "0");
-    slot.end = slot.end.padStart(5, "0");
-    const start = day + clockMs(slot.start);
-    const end = day + clockMs(slot.end);
-    return { ...slot, day, from: start, until: end < start ? end + dayMs : end };
-  }).sort((a, b) => a.from - b.from);
-}
+const { dayMs, jstOffset, eventDays, weekdays, dayFormatter, readCsv, readSchedule, fetchCsv } = ScheduleData;
 
 function element(tag, value, className) {
   const node = document.createElement(tag);
@@ -840,12 +799,6 @@ reducedMotion.addEventListener("change", requestScrollUpdate);
 desktopSea.addEventListener("change", invalidateLayout);
 
 const localFile = location.protocol === "file:";
-const logoImage = byId("event-logo");
-logoImage.addEventListener("load", () => {
-  logoImage.hidden = false;
-});
-logoImage.src = "assets/logo.png";
-
 const artFolder = localFile && new URLSearchParams(location.search).get("test-assets") === "1"
   ? "local/test-assets/" : "assets/";
 
@@ -867,36 +820,42 @@ let shoreArtRequested = false;
 function updateShore(top) {
   const progress = reducedMotion.matches ? 0 : sceneProgressAt(top);
   const [noon, evening, darkness] = daylightMix(progress);
-  const x = layout.width * (.84 - .68 * progress) - 29;
-  shoreFin.style.transform = "translateX(" + x + "px)";
   shore.style.setProperty("--shore-noon", noon);
   shore.style.setProperty("--shore-evening", evening);
   shore.style.setProperty("--shore-night", darkness);
+  const x = layout.width * (.84 - .68 * progress);
+  shoreFin.style.transform = "translateX(calc(" + x + "px - 50%))";
+  const pixelRatio = window.devicePixelRatio || 1;
   shoreWaves.forEach((wave, index) => {
     const drift = (progress * [22, 34, 49, 68][index]) % shoreTiles[index];
-    wave.style.transform = "translateX(" + drift + "px)";
+    wave.style.transform = "translateX(" + (Math.round(drift * pixelRatio) / pixelRatio) + "px)";
   });
 }
 
-function shoreWaveImages(image, name, width, height) {
-  const colors = getComputedStyle(document.documentElement).getPropertyValue("--" + name + "-colors").trim().split(/\s+/);
-  if (!TINT_ART[name] || colors.length !== 4 || !colors.every((color) => /^#[\da-f]{6}$/i.test(color))) return [image.src];
+function shoreMaskUrl(image) {
+  const { naturalWidth: width, naturalHeight: height } = image;
+  if (width < 3) return image.src;
   const canvas = document.createElement("canvas");
   canvas.width = width;
   canvas.height = height;
   const context = canvas.getContext("2d");
-  if (!context) return [image.src];
-  context.drawImage(image, 0, 0, width, height);
-  const frame = context.getImageData(0, 0, width, height);
-  const source = frame.data.slice();
-  return colors.map((color) => {
-    const tint = [1, 3, 5].map((offset) => parseInt(color.slice(offset, offset + 2), 16) / 255);
-    for (let i = 0; i < source.length; i += 4) {
-      for (let channel = 0; channel < 3; channel++) frame.data[i + channel] = source[i + channel] * tint[channel];
+  if (!context) return image.src;
+  try {
+    context.drawImage(image, 0, 0);
+    const start = context.getImageData(0, 0, 1, height);
+    const end = context.getImageData(width - 2, 0, 2, height);
+    const hasTransparentSeam = Array.from({ length: height }, (_, y) => y).some((y) =>
+      start.data[y * 4 + 3] === 255 && end.data[y * 8 + 3] === 255 && end.data[y * 8 + 7] < 255);
+    if (!hasTransparentSeam) return image.src;
+    // 書き出しで半透明になった最終列を、繰り返しで隣り合う2列の間で補う。
+    for (let y = 0; y < height; y++) {
+      end.data[y * 8 + 7] = (end.data[y * 8 + 3] + start.data[y * 4 + 3]) / 2;
     }
-    context.putImageData(frame, 0, 0);
+    context.putImageData(end, width - 2, 0);
     return canvas.toDataURL("image/png");
-  });
+  } catch {
+    return image.src;
+  }
 }
 
 function loadShoreArt() {
@@ -911,19 +870,26 @@ function loadShoreArt() {
     const name = "wave-" + (index + 1);
     const image = await readArt(name);
     if (!image) return;
-    const height = 60;
-    const width = Math.max(1, Math.round(height * image.naturalWidth / image.naturalHeight));
-    let urls;
-    try {
-      urls = shoreWaveImages(image, name, width, height);
-    } catch {
-      urls = [image.src];
+    // 画素倍率3では元画像と1対1。輪郭を含む上側だけを帯で切り抜く。
+    const width = image.naturalWidth / 3;
+    const layer = element("div", null, "art-layer");
+    const url = "url(" + JSON.stringify(image.src) + ")";
+    const colors = getComputedStyle(document.documentElement).getPropertyValue("--" + name + "-colors").trim().split(/\s+/);
+    if (TINT_ART[name] && colors.length === 4 && colors.every((color) => /^#[\da-f]{6}$/i.test(color))) {
+      // 素材は各段の内側が単色。27回目の明るさに合わせ、合成した色を1枚のアルファマスクで切り抜く。
+      const levels = [[222, 222, 223], [185, 186, 186], [160, 161, 161], [136, 136, 136]][index];
+      layer.classList.add("shore-mask");
+      layer.style.setProperty("--shore-image", "url(" + JSON.stringify(shoreMaskUrl(image)) + ")");
+      for (const color of colors) {
+        const tone = element("div", null, "shore-tone");
+        const channels = levels.map((level, channel) => Math.round(level * parseInt(color.slice(1 + 2 * channel, 3 + 2 * channel), 16) / 255));
+        tone.style.backgroundColor = "rgb(" + channels.join(",") + ")";
+        layer.append(tone);
+      }
+    } else {
+      layer.style.backgroundImage = url;
     }
-    for (const url of urls) {
-      const layer = element("div", null, "art-layer");
-      layer.style.backgroundImage = "url(" + JSON.stringify(url) + ")";
-      wave.append(layer);
-    }
+    wave.append(layer);
     shoreTiles[index] = width;
     wave.style.setProperty("--shore-tile", width + "px");
     wave.classList.add("has-art");
@@ -1067,6 +1033,93 @@ function paintSchedule(schedule) {
 }
 
 const loadStatus = byId("load-status");
+const refreshButton = byId("refresh-schedule");
+const scheduleTwitch = byId("schedule-twitch");
+const diagnostics = byId("schedule-diagnostic");
+const checkMode = new URLSearchParams(location.search).get("check") === "1";
+const cacheKey = "jaws-schedule:verified:1:" + CSV_URL;
+const checkedFormatter = new Intl.DateTimeFormat("ja-JP", { timeZone: "Asia/Tokyo", month: "long", day: "numeric", hour: "numeric", minute: "2-digit" });
+let displayed;
+let bundledMinimum;
+let refreshTimer;
+let refreshFailures = 0;
+let refreshing = false;
+let nextResumeCheck = 0;
+
+function parseSnapshot(snapshot, minimum) {
+  if (snapshot?.version !== 1 || !Number.isFinite(Date.parse(snapshot.checkedAt)) || typeof snapshot.csv !== "string") {
+    throw new Error("保存データの版または作成日時を確認してください");
+  }
+  return { ...snapshot, ...readSchedule(readCsv(snapshot.csv), minimum) };
+}
+
+function displaySnapshot(snapshot) {
+  if (snapshot.csv !== displayed?.csv) {
+    paintSchedule(snapshot.slots);
+    const notices = byId("schedule-notices");
+    notices.replaceChildren(...snapshot.notices.map(({ title, description }) => {
+      const article = element("article");
+      article.append(element("strong", title));
+      if (description) article.append(element("p", description));
+      return article;
+    }));
+    notices.hidden = !snapshot.notices.length;
+  }
+  displayed = snapshot;
+}
+
+function showRefreshStatus(error) {
+  const time = displayed && checkedFormatter.format(new Date(displayed.checkedAt));
+  loadStatus.textContent = error
+    ? "最新の予定を読めませんでした。" + (time ? time + "時点の予定を表示しています (JST)。" : "")
+    : time ? time + "時点の予定 (JST)" : "スケジュールを読み込み中…";
+  scheduleTwitch.hidden = !error;
+  diagnostics.hidden = !error || !checkMode;
+  diagnostics.textContent = error?.message ?? "";
+}
+
+function randomDelay(min, max) {
+  return min + Math.random() * (max - min);
+}
+
+function queueRefresh(delay) {
+  clearTimeout(refreshTimer);
+  if (document.hidden) return;
+  refreshTimer = setTimeout(refreshSchedule, delay);
+}
+
+async function refreshSchedule() {
+  if (refreshing || document.hidden) return;
+  clearTimeout(refreshTimer);
+  refreshing = true;
+  refreshButton.disabled = true;
+  loadStatus.setAttribute("aria-busy", "true");
+  try {
+    const minimum = Object.fromEntries(Object.entries(bundledMinimum ?? {}).map(([day, count]) => [
+      day, Math.max(count, displayed?.counts[day] ?? 0)
+    ]));
+    const snapshot = await fetchCsv(CSV_URL, Object.keys(minimum).length ? minimum : displayed?.counts);
+    displaySnapshot({ ...snapshot, version: 1 });
+    try {
+      localStorage.setItem(cacheKey, JSON.stringify({ version: 1, csv: snapshot.csv, checkedAt: snapshot.checkedAt }));
+    } catch {
+      // 保存が使えなくてもページ内の正常な予定は保持される。
+    }
+    refreshFailures = 0;
+    showRefreshStatus();
+  } catch (error) {
+    refreshFailures++;
+    showRefreshStatus(error);
+  } finally {
+    refreshing = false;
+    refreshButton.disabled = false;
+    loadStatus.removeAttribute("aria-busy");
+    const delay = randomDelay(5, 10) * 60000 * 2 ** Math.min(refreshFailures, 2);
+    nextResumeCheck = Date.now() + (refreshFailures ? delay : 60000);
+    queueRefresh(delay);
+  }
+}
+
 async function showSchedule() {
   if (localFile) {
     await Promise.all([loadLocalScript("schedule-data.js"), loadLocalScript("preview-clock.js")]);
@@ -1074,54 +1127,50 @@ async function showSchedule() {
       previewNow = now;
       updateMarkers();
     });
-    paintSchedule(readSchedule(window.localScheduleRows));
-    loadStatus.hidden = true;
+    paintSchedule(readSchedule(window.localScheduleRows).slots);
     return;
   }
 
-  const cacheKey = "jaws-schedule:csv:v1:" + CSV_URL;
-  let cachedCsv;
-  try {
-    const raw = localStorage.getItem(cacheKey);
-    if (raw) {
-      paintSchedule(readSchedule(readCsv(raw)));
-      cachedCsv = raw;
-      loadStatus.hidden = true;
-    }
-  } catch {
-    // 保存が使えない場合も、新しいデータを取りにいく。
-  }
-
+  byId("schedule-update").hidden = false;
+  refreshButton.disabled = true;
+  showRefreshStatus();
+  let bundleError;
   const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 10000);
+  const timeout = setTimeout(() => controller.abort(), 5000);
   try {
-    if (!CSV_URL) throw new Error("CSV_URL が未設定です");
-    const response = await fetch(CSV_URL, { credentials: "omit", cache: "no-store", signal: controller.signal });
-    if (!response.ok) throw new Error("予定表を取得できません");
-    const freshCsv = await response.text();
-    if (freshCsv !== cachedCsv) paintSchedule(readSchedule(readCsv(freshCsv)));
-    try {
-      localStorage.setItem(cacheKey, freshCsv);
-    } catch {
-      // 保存できなくても、読み込んだ予定は表示する。
-    }
-    loadStatus.hidden = true;
+    const response = await fetch("data/schedule.json", { signal: controller.signal });
+    if (!response.ok) throw new Error("同梱の予定を取得できません (HTTP " + response.status + ")");
+    const snapshot = parseSnapshot(await response.json());
+    bundledMinimum = snapshot.counts;
+    displaySnapshot(snapshot);
   } catch (error) {
-    if (!cachedCsv) throw error;
-    loadStatus.textContent = error instanceof MissingScheduleColumns
-      ? "CSV に必要な列がないため、前回の予定を表示しています。"
-      : "更新できなかったため、前回の予定を表示しています。";
-    loadStatus.hidden = false;
+    bundleError = error;
   } finally {
     clearTimeout(timeout);
   }
+  try {
+    const raw = localStorage.getItem(cacheKey);
+    const saved = raw && parseSnapshot(JSON.parse(raw), bundledMinimum);
+    if (saved && (!displayed || Date.parse(saved.checkedAt) > Date.parse(displayed.checkedAt))) displaySnapshot(saved);
+  } catch {
+    // 破損または利用できないキャッシュは無視する。
+  }
+
+  refreshButton.disabled = false;
+  showRefreshStatus(displayed ? undefined : bundleError);
+  refreshButton.addEventListener("click", refreshSchedule);
+  document.addEventListener("visibilitychange", () => {
+    updateMarkers();
+    if (document.hidden) clearTimeout(refreshTimer);
+    else queueRefresh(Math.max(0, nextResumeCheck - Date.now()) + randomDelay(2000, 12000));
+  });
+  queueRefresh(randomDelay(3000, 45000));
 }
 
 showSchedule().catch((error) => {
   console.error(error);
-  loadStatus.textContent = error instanceof MissingScheduleColumns
-    ? error.message
-    : "予定を読み込めませんでした。時間をおいて再読み込みしてください。";
+  byId("schedule-update").hidden = false;
+  showRefreshStatus(error);
 });
 setInterval(updateMarkers, 15000);
 
