@@ -216,7 +216,6 @@ h2 { font-size: 1.32rem; color: var(--wine); }
 .support .program { background: transparent; padding: 7px 13px; }
 .support time { color: var(--sea); font: inherit; font-size: .86rem; font-weight: 700; }
 .marker { display: table; font-size: .72rem; font-weight: 900; padding: 0 6px; margin-top: 3px; border-radius: var(--control-radius); background: var(--sea); color: white; white-space: nowrap; }
-.marker small { display: block; font-size: .8em; line-height: 1.3; }
 .marker.live { background: var(--wine); color: var(--cream); }
 .program summary { position: relative; display: block; cursor: pointer; list-style: none; padding-right: 24px; }
 .program summary::-webkit-details-marker { display: none; }
@@ -599,12 +598,8 @@ function updateMarkers(now = previewNow ?? Date.now()) {
   nextEntry = override ? entries[entries.indexOf(override) + 1] : inEvent ? entries.find(({ slot }) => slot.from > now) : null;
   for (const entry of entries) {
     const live = entry === currentEntry;
-    const label = live ? "放送中" : nextEntry === entry ? "次" : "";
-    const scheduled = live && !override;
-    if (entry.marker.textContent !== (scheduled ? "予定では" : "") + label) {
-      if (scheduled) entry.marker.replaceChildren(element("small", "予定では"), label);
-      else entry.marker.textContent = label;
-    }
+    const label = live ? "配信中" : nextEntry === entry ? "次" : "";
+    if (entry.marker.textContent !== label) entry.marker.textContent = label;
     entry.marker.hidden = !label;
     entry.marker.classList.toggle("live", live);
   }
