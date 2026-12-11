@@ -65,6 +65,8 @@ const ScheduleData = (() => {
 
     const slots = [];
     const notices = [];
+    const explicitIds = new Set();
+    let overrideLine;
     const counts = Object.fromEntries([...days.keys()].map((day) => [day, 0]));
     const clock = (value, line, field) => {
       const parts = /^([01]?\d|2[0-3]):([0-5]\d)$/.exec(value);
@@ -90,8 +92,17 @@ const ScheduleData = (() => {
       const from = day + clock(slot.start, line, "start");
       const end = day + clock(slot.end, line, "end");
       if (end === from) throw issue(line, "end", "開始と終了が同じです");
+      const now = row[columns.indexOf("now")]?.trim() ?? "";
+      if (now && now !== "1") throw issue(line, "now", "空欄または 1 を入力してください");
+      if (now && overrideLine) throw issue(line, "now", overrideLine + "行目にも 1 があります");
+      if (now) overrideLine = line;
+      const id = row[columns.indexOf("id")]?.trim() ?? "";
+      if (id && (!/^[a-z0-9][a-z0-9-]{0,59}$/.test(id) || explicitIds.has(id))) {
+        throw issue(line, "id", "重複しない半角英小文字・数字・ハイフンを指定してください");
+      }
+      if (id) explicitIds.add(id);
       counts[date[1]]++;
-      slots.push({ ...slot, start: slot.start.padStart(5, "0"), end: slot.end.padStart(5, "0"), day, from, until: end < from ? end + dayMs : end, line });
+      slots.push({ ...slot, id, now: now === "1", start: slot.start.padStart(5, "0"), end: slot.end.padStart(5, "0"), day, from, until: end < from ? end + dayMs : end, line });
     });
     slots.sort((a, b) => a.from - b.from || a.line - b.line);
     for (let i = 1; i < slots.length; i++) {

@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="assets/favicon-64.png?v=48a3c5af949f" type="image/png" sizes="64x64">
 <meta name="theme-color" content="#005f85">
 <meta name="description" content="RTAイベント「JAWS PLAYERS 御来鮫」の配信スケジュール。2027年1月9日〜11日開催。走者名、ゲーム、カテゴリ、開始時刻を日別に掲載し、Twitchの配信先を案内します。">
 <title>JAWS PLAYERS 御来鮫 スケジュール</title>
@@ -13,14 +14,14 @@
 <meta property="og:title" content="JAWS PLAYERS 御来鮫 スケジュール">
 <meta property="og:description" content="RTAイベント「JAWS PLAYERS 御来鮫」の配信スケジュール。2027年1月9日〜11日開催。走者名、ゲーム、カテゴリ、開始時刻を日別に掲載し、Twitchの配信先を案内します。">
 <meta property="og:url" content="https://jaws-players.github.io/goraikoh_schedule/">
-<meta property="og:image" content="https://jaws-players.github.io/goraikoh_schedule/assets/og.png">
+<meta property="og:image" content="https://jaws-players.github.io/goraikoh_schedule/assets/og.png?v=48a3c5af949f">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="640">
 <meta property="og:image:alt" content="JAWS PLAYERS 御来鮫のロゴ。サメと日の出のイラスト">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="JAWS PLAYERS 御来鮫 スケジュール">
 <meta name="twitter:description" content="RTAイベント「JAWS PLAYERS 御来鮫」の配信スケジュール。2027年1月9日〜11日開催。走者名、ゲーム、カテゴリ、開始時刻を日別に掲載し、Twitchの配信先を案内します。">
-<meta name="twitter:image" content="https://jaws-players.github.io/goraikoh_schedule/assets/og.png">
+<meta name="twitter:image" content="https://jaws-players.github.io/goraikoh_schedule/assets/og.png?v=48a3c5af949f">
 <meta name="twitter:image:alt" content="JAWS PLAYERS 御来鮫のロゴ。サメと日の出のイラスト">
 <!-- Search Console の所有権確認用 HTML タグはここに貼り付ける。 -->
 <script type="application/ld+json">
@@ -36,7 +37,7 @@
     "@type": "VirtualLocation",
     "url": "https://www.twitch.tv/jaws_players"
   },
-  "image": "https://jaws-players.github.io/goraikoh_schedule/assets/og.png",
+  "image": "https://jaws-players.github.io/goraikoh_schedule/assets/og.png?v=48a3c5af949f",
   "url": "https://jaws-players.github.io/goraikoh_schedule/",
   "description": "RTAイベント「JAWS PLAYERS 御来鮫」の配信スケジュール。2027年1月9日〜11日開催。走者名、ゲーム、カテゴリ、開始時刻を日別に掲載し、Twitchの配信先を案内します。",
   "organizer": {
@@ -51,6 +52,8 @@
 const CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQqvGRUwLdy6rLCNcju6jaM2sCanrMvAQvyEFA2hunxbx2gUKLDFLXUL2HzmXjUAaIt4U-Bm8X57-wZ/pub?gid=0&single=true&output=csv";
 // カラー素材は false にすると元の色で表示する。泡は常に元の色。
 const TINT_ART = { sky: true, "wave-1": true, "wave-2": true, "wave-3": true, "wave-4": true, fin: true };
+const ASSET_VERSION = "48a3c5af949f";
+const AVAILABLE_ART = ["fin","sky","wave-1","wave-2","wave-3","wave-4"];
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -164,13 +167,13 @@ h2 { font-size: 1.32rem; color: var(--wine); }
 #day-links { justify-content: flex-start; }
 .day-link, .jump-now { display: inline-flex; align-items: center; justify-content: center; gap: .2em; min-height: 44px; padding: 5px 11px; border: 0; border-radius: var(--control-radius); background: transparent; color: var(--wine); font: inherit; font-weight: 900; line-height: 1.25; text-align: center; text-decoration: none; cursor: pointer; }
 .day-link { border: 2px solid currentColor; padding: 3px 9px; background: var(--paper); }
-#day-links .day-link { inline-size: 86px; padding-inline: 4px; }
+#day-links .day-link { min-inline-size: max(86px, 6em); padding-inline: 4px; }
 #day-links .day-link, .scroll-days .day-link { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .day-link .weekday { font-size: .91em; font-feature-settings: "palt"; }
 .day-link:hover { background: var(--cream); }
 .jump-now { background: var(--wine); color: var(--cream); }
 .header-marker { position: absolute; top: calc(var(--masthead-offset, 100vh) - 1px); left: 0; width: 1px; height: 1px; pointer-events: none; }
-.scroll-bar { position: relative; overflow: hidden; overflow: clip; color: var(--cream); }
+.scroll-bar { position: relative; overflow: hidden; overflow: clip; color: var(--cream); container-type: inline-size; }
 .scroll-bar .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; column-gap: 14px; padding-block: 3px; }
 .scroll-bar .stream { min-height: 32px; padding-inline: 7px; font-size: .81rem; background: var(--card); color: var(--wine); }
 .scroll-bar:not(.is-measured) .stream { visibility: hidden; }
@@ -181,14 +184,15 @@ h2 { font-size: 1.32rem; color: var(--wine); }
 .is-stuck .scroll-bar :is(.twitch-slot .stream, .scroll-title, .scroll-days) { transform: none; }
 .scroll-bar :focus-visible { outline-color: var(--cream); }
 .scroll-event { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: .88rem; }
-.scroll-days { display: flex; align-items: center; gap: 5px; min-height: 44px; font-size: .81rem; }
+.scroll-days { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; min-height: 44px; max-width: 100%; font-size: .81rem; }
 .scroll-date-slot { display: grid; flex: none; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .scroll-date-slot > * { grid-area: 1 / 1; }
 .scroll-date-measure { visibility: hidden; }
 .scroll-days .day-link, .scroll-days .jump-now { padding-inline: 8px; }
-.scroll-days .day-link { inline-size: 40px; padding-inline: 2px; color: var(--cream); background: var(--sea); }
+.scroll-days .day-link { min-inline-size: max(40px, 3.1em); padding-inline: 2px; color: var(--cream); background: var(--sea); }
 .scroll-days .day-link:hover, .scroll-days [aria-current="date"] { background: var(--cream); border-color: var(--cream); color: var(--wine); }
 .scroll-days .jump-now { border: 2px solid var(--cream); padding: 3px 6px; }
+.scroll-days .jump-next { color: var(--cream); background: var(--sea); }
 .day-section { margin-top: clamp(42px, 6vw, 68px); scroll-margin-top: 22px; }
 .day-heading { color: var(--wine); text-align: center; font: 900 clamp(28px, 5vw, 45px)/1.15 var(--display); padding-bottom: 15px; border-bottom: 2px solid var(--wine); }
 .section-nav { font-size: .88rem; }
@@ -211,7 +215,8 @@ h2 { font-size: 1.32rem; color: var(--wine); }
 .support::before { background: var(--sea); width: 6px; height: 6px; transform: translateX(-2px); }
 .support .program { background: transparent; padding: 7px 13px; }
 .support time { color: var(--sea); font: inherit; font-size: .86rem; font-weight: 700; }
-.marker { display: table; font-size: .72rem; font-weight: 900; padding: 0 7px; margin-top: 3px; border-radius: var(--control-radius); background: var(--sea); color: white; white-space: nowrap; }
+.marker { display: table; font-size: .72rem; font-weight: 900; padding: 0 6px; margin-top: 3px; border-radius: var(--control-radius); background: var(--sea); color: white; white-space: nowrap; }
+.marker small { display: block; font-size: .8em; line-height: 1.3; }
 .marker.live { background: var(--wine); color: var(--cream); }
 .program summary { position: relative; display: block; cursor: pointer; list-style: none; padding-right: 24px; }
 .program summary::-webkit-details-marker { display: none; }
@@ -229,13 +234,14 @@ h2 { font-size: 1.32rem; color: var(--wine); }
 .facts dd { margin: 0; }
 .info ul { margin: 5px 0 0; padding-left: 1.25em; }
 .info a { color: var(--sea); text-underline-offset: 3px; }
+.slot-link { display: inline-block; margin-top: 6px; color: var(--sea); font-size: .82rem; }
 footer { background: var(--sea); color: var(--cream); padding-block: 14px; font: 400 1.24rem var(--display); }
 .shore { display: none; }
 @media (max-width: 620px) {
   .details { gap: 3px 12px; }
   .dates { font-size: .91rem; }
   main.wrap { width: calc(100% - 12px); padding-inline: 12px; }
-  .sessions { --spine: 5.25rem; }
+  .sessions { --spine: min(5.25rem, 30%); }
   .session { gap: 0 9px; }
   .program, .support .program { padding-inline: 8px; }
   .program-title { font-size: 1.15rem; }
@@ -243,6 +249,16 @@ footer { background: var(--sea); color: var(--cream); padding-block: 14px; font:
   .support time { font-size: .7rem; }
   .people { flex-direction: column; align-items: flex-start; gap: 2px; }
   .scroll-event { width: 100%; }
+}
+@media (max-width: 360px) {
+  .scroll-title { display: none; }
+  .scroll-bar .wrap { padding-inline: 8px; }
+  .scroll-event { justify-content: center; }
+}
+@container (max-width: 17em) {
+  .scroll-title { display: none; }
+  .scroll-bar .wrap { padding-inline: 8px; }
+  .scroll-event { justify-content: center; }
 }
 @media (max-width: 760px), (hover: none), (pointer: coarse) {
   #page-scroll { padding-bottom: var(--shore-height); scroll-padding-bottom: var(--shore-height); }
@@ -311,9 +327,9 @@ footer { background: var(--sea); color: var(--cream); padding-block: 14px; font:
   <div class="wrap masthead">
     <h1 id="page-top" aria-labelledby="event-name" tabindex="-1">
       <span class="logo"><picture>
-        <source type="image/webp" srcset="assets/logo-800.webp 800w, assets/logo-1600.webp 1600w"
+        <source type="image/webp" srcset="assets/logo-800.webp?v=48a3c5af949f 800w, assets/logo-1600.webp?v=48a3c5af949f 1600w"
                 sizes="(min-width: 900px) min(810px, 93vh), min(540px, 92vw, 62vh)">
-        <img src="assets/logo-800.png" width="800" height="427" fetchpriority="high"
+        <img src="assets/logo-800.png?v=48a3c5af949f" width="800" height="427" fetchpriority="high"
              alt="JAWS PLAYERS 御来鮫" onerror="this.hidden = true">
       </picture></span>
       <span id="event-name">JAWS PLAYERS 御来鮫</span>
@@ -333,6 +349,7 @@ footer { background: var(--sea); color: var(--cream); padding-block: 14px; font:
       <nav class="scroll-days" id="scroll-days" aria-label="表示中の日付と日付移動" inert>
         <span class="scroll-date-slot"><strong id="scroll-date"></strong></span>
         <button class="jump-now" type="button" hidden>いまここ</button>
+        <button class="jump-now jump-next" type="button" hidden>次へ</button>
       </nav>
     </div>
   </div>
@@ -351,9 +368,7 @@ footer { background: var(--sea); color: var(--cream); padding-block: 14px; font:
     </div>
     <div class="schedule-notices" id="schedule-notices" aria-live="polite" hidden></div>
     <p id="schedule-diagnostic" hidden></p>
-    <nav class="day-links" id="day-links" aria-label="日付に移動" hidden>
-      <button class="jump-now" type="button" hidden>いまここ</button>
-    </nav>
+    <nav class="day-links" id="day-links" aria-label="日付に移動" hidden></nav>
   </div>
   <div id="days"></div>
   <noscript>スケジュールを表示するにはJavaScriptを有効にしてください。</noscript>
@@ -366,7 +381,7 @@ footer { background: var(--sea); color: var(--cream); padding-block: 14px; font:
   <div class="sea-fin"></div>
   <div class="shore-wave"></div><div class="shore-wave"></div>
 </div>
-<script src="data/schedule-data.js"></script>
+<script src="data/schedule-data.js?v=48a3c5af949f"></script>
 <script>
 "use strict";
 
@@ -392,14 +407,15 @@ const scrollDays = byId("scroll-days");
 const scrollDate = byId("scroll-date");
 const daySections = [];
 let currentEntry;
+let nextEntry;
 
-function moveTo(target, focusTarget = target) {
+function moveTo(target, focusTarget = target, instant = false) {
   focusTarget.focus({ preventScroll: true });
   const offset = target.getBoundingClientRect().top - pageScroll.getBoundingClientRect().top;
   const margin = parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
   const destination = target.id === "page-top" ? 0 : pageScroll.scrollTop + offset - scrollBar.offsetHeight - margin;
   const top = Math.max(0, Math.min(destination, pageScroll.scrollHeight - pageScroll.clientHeight));
-  pageScroll.scrollTo({ top, behavior: reducedMotion.matches ? "instant" : "smooth" });
+  pageScroll.scrollTo({ top, behavior: instant || reducedMotion.matches ? "instant" : "smooth" });
 }
 
 function navigationLink(label, targetId) {
@@ -428,10 +444,6 @@ function sectionNavigation(index, label) {
   if (index > 0) nav.append(navigationLink("前の日", "day-" + index));
   nav.append(navigationLink("一番上", "page-top"));
   if (index + 1 < eventDays.length) nav.append(navigationLink("次の日", "day-" + (index + 2)));
-  const jump = element("button", "いまここ", "jump-now");
-  jump.type = "button";
-  jump.hidden = true;
-  nav.append(jump);
   return nav;
 }
 
@@ -492,7 +504,27 @@ function targetTime(value) {
   return parts ? parts[1].padStart(2, "0") + ":" + parts[2] + ":" + parts[3] : "";
 }
 
+function slotIdentity(slot) {
+  return JSON.stringify([slot.day, slot.kind, slot.title, slot.name]);
+}
+
+function slotHash(value) {
+  let hash = 2166136261;
+  for (const letter of value) hash = Math.imul(hash ^ letter.codePointAt(0), 16777619);
+  return (hash >>> 0).toString(36);
+}
+
+function jstDateTime(value) {
+  return new Date(value + jstOffset).toISOString().slice(0, 19) + "+09:00";
+}
+
 function renderSchedule(schedule) {
+  const identities = new Map();
+  const ids = new Set();
+  for (const slot of schedule) {
+    const identity = slotIdentity(slot);
+    identities.set(identity, (identities.get(identity) ?? 0) + 1);
+  }
   for (const [index, day] of eventDays.entries()) {
     const label = dayFormatter.format(day) + "(" + weekdays[new Date(day + jstOffset).getUTCDay()] + ")";
     const panel = element("section", null, "day-section");
@@ -507,7 +539,7 @@ function renderSchedule(schedule) {
     const weekday = weekdays[new Date(day + jstOffset).getUTCDay()];
     const topLink = navigationLink(date, panel.id);
     topLink.append(element("span", "(" + weekday + ")", "weekday"));
-    dayNav.insertBefore(topLink, dayNav.querySelector(".jump-now"));
+    dayNav.append(topLink);
     const barLink = navigationLink(date, panel.id);
     barLink.setAttribute("aria-label", label + "へ移動");
     scrollDays.insertBefore(barLink, scrollDays.querySelector(".jump-now"));
@@ -520,9 +552,14 @@ function renderSchedule(schedule) {
     for (const slot of schedule.filter((slot) => slot.day === day)) {
       const support = slot.kind !== "採用";
       const item = element("li", null, support ? "session support" : "session");
+      const identity = slotIdentity(slot);
+      const automatic = "slot-auto-" + slotHash(identities.get(identity) === 1 ? identity : identity + slot.start);
+      item.id = slot.id ? "slot-" + slot.id : automatic;
+      if (ids.has(item.id)) item.id += "-" + slot.from;
+      ids.add(item.id);
       const timing = element("div", null, "timing");
       const time = element("time", support ? slot.start + "–" + slot.end : slot.start);
-      time.dateTime = slot.start;
+      time.dateTime = jstDateTime(slot.from);
       const marker = element("span", null, "marker");
       marker.hidden = true;
       timing.append(time);
@@ -537,7 +574,11 @@ function renderSchedule(schedule) {
         people.append(element("span", slot.name, "names"), element("span", slot.hardware, "meta"));
         summary.append(people);
       }
-      program.append(summary, renderDetails(slot));
+      const detail = renderDetails(slot);
+      const permalink = element("a", "この枠へのリンク", "slot-link");
+      permalink.href = "#" + item.id;
+      detail.append(permalink);
+      program.append(summary, detail);
       item.append(timing, program);
       entries.push({ slot, marker, item, summary });
       list.append(item);
@@ -553,25 +594,43 @@ let previewNow = null;
 function updateMarkers(now = previewNow ?? Date.now()) {
   const endOfEvent = Math.max(eventDays.at(-1) + dayMs, ...entries.map(({ slot }) => slot.until));
   const inEvent = now >= eventDays[0] && now < endOfEvent;
-  const next = inEvent ? entries.find(({ slot }) => slot.from > now) : null;
-  currentEntry = null;
+  const override = entries.find(({ slot }) => slot.now);
+  currentEntry = override ?? (inEvent ? entries.find(({ slot }) => slot.from <= now && now < slot.until) : null);
+  nextEntry = override ? entries[entries.indexOf(override) + 1] : inEvent ? entries.find(({ slot }) => slot.from > now) : null;
   for (const entry of entries) {
-    const live = inEvent && entry.slot.from <= now && now < entry.slot.until;
-    if (live && !currentEntry) currentEntry = entry;
-    entry.marker.textContent = live ? "放送中" : next === entry ? "次" : "";
-    entry.marker.hidden = !entry.marker.textContent;
+    const live = entry === currentEntry;
+    const label = live ? "放送中" : nextEntry === entry ? "次" : "";
+    const scheduled = live && !override;
+    if (entry.marker.textContent !== (scheduled ? "予定では" : "") + label) {
+      if (scheduled) entry.marker.replaceChildren(element("small", "予定では"), label);
+      else entry.marker.textContent = label;
+    }
+    entry.marker.hidden = !label;
     entry.marker.classList.toggle("live", live);
   }
-  for (const button of document.querySelectorAll(".jump-now")) button.hidden = !currentEntry;
+  for (const button of scrollDays.querySelectorAll(".jump-now")) {
+    button.hidden = button.classList.contains("jump-next") ? !nextEntry : !currentEntry;
+  }
 }
+
+let openedSlotHash = false;
+function openSlotHash() {
+  const target = entries.find(({ item }) => "#" + item.id === location.hash);
+  if (!target) return;
+  openedSlotHash = true;
+  moveTo(target.item, target.summary, true);
+}
+window.addEventListener("hashchange", openSlotHash);
 
 pageScroll.addEventListener("click", (event) => {
   const summary = event.target.closest(".program summary");
   if (summary) {
     event.preventDefault();
     toggleDetails(summary.parentElement);
-  } else if (event.target.closest(".jump-now") && currentEntry) {
-    moveTo(currentEntry.item, currentEntry.summary);
+  } else {
+    const button = event.target.closest(".jump-now");
+    const target = button?.classList.contains("jump-next") ? nextEntry : currentEntry;
+    if (button && target) moveTo(target.item, target.summary);
   }
 });
 
@@ -803,11 +862,12 @@ const artFolder = localFile && new URLSearchParams(location.search).get("test-as
   ? "local/test-assets/" : "assets/";
 
 function readArt(name) {
+  if (artFolder === "assets/" && !AVAILABLE_ART.includes(name)) return Promise.resolve(null);
   return new Promise((resolve) => {
     const image = new Image();
     image.onload = () => resolve(image);
     image.onerror = () => resolve(null);
-    image.src = artFolder + name + ".png";
+    image.src = artFolder + name + ".png" + (artFolder === "assets/" ? "?v=" + ASSET_VERSION : "");
   });
 }
 
@@ -816,9 +876,14 @@ const shoreFin = shore.querySelector(".sea-fin");
 const shoreWaves = [...shore.querySelectorAll(".shore-wave")];
 const shoreTiles = shoreWaves.map(() => 86);
 let shoreArtRequested = false;
+let lastShoreProgress;
+let lastShoreWidth;
 
 function updateShore(top) {
   const progress = reducedMotion.matches ? 0 : sceneProgressAt(top);
+  if (progress === lastShoreProgress && layout.width === lastShoreWidth) return;
+  lastShoreProgress = progress;
+  lastShoreWidth = layout.width;
   const [noon, evening, darkness] = daylightMix(progress);
   shore.style.setProperty("--shore-noon", noon);
   shore.style.setProperty("--shore-evening", evening);
@@ -951,9 +1016,15 @@ function mountTexture(part, name, image) {
 async function loadWave(wave, index) {
   const name = "wave-" + (index + 1);
   const legacy = ["wave-back", null, null, "wave-front"][index];
-  const [primary, foam] = await Promise.all([readArt(name), readArt(name + "-foam")]);
+  readArt(name + "-foam").then((foam) => {
+    if (!foam) return;
+    const layer = element("div", null, "sea-foam");
+    layer.style.backgroundImage = "url(" + JSON.stringify(foam.src) + ")";
+    wave.append(layer);
+  });
+  const primary = await readArt(name);
   const art = primary ?? (legacy ? await readArt(legacy) : null);
-  const tile = art ?? foam;
+  const tile = art;
   if (tile) {
     const height = parseFloat(getComputedStyle(wave).getPropertyValue("--art-height"));
     const width = height * tile.naturalWidth / tile.naturalHeight;
@@ -967,11 +1038,6 @@ async function loadWave(wave, index) {
   mountTexture(wave, name, art);
   if (art) scene.classList.add("has-wave-art");
   if (art && index === 0) invalidateLayout();
-  if (foam) {
-    const layer = element("div", null, "sea-foam");
-    layer.style.backgroundImage = "url(" + JSON.stringify(foam.src) + ")";
-    wave.append(layer);
-  }
 }
 
 let loadedDesktopArt = false;
@@ -1030,6 +1096,9 @@ function paintSchedule(schedule) {
   updateMarkers();
   pageScroll.scrollTop = top;
   invalidateLayout();
+  if (!openedSlotHash && location.hash.startsWith("#slot-")) {
+    requestAnimationFrame(() => requestAnimationFrame(openSlotHash));
+  }
 }
 
 const loadStatus = byId("load-status");
@@ -1138,7 +1207,7 @@ async function showSchedule() {
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 5000);
   try {
-    const response = await fetch("data/schedule.json", { signal: controller.signal });
+    const response = await fetch("data/schedule.json?v=" + ASSET_VERSION, { signal: controller.signal });
     if (!response.ok) throw new Error("同梱の予定を取得できません (HTTP " + response.status + ")");
     const snapshot = parseSnapshot(await response.json());
     bundledMinimum = snapshot.counts;
@@ -1160,7 +1229,6 @@ async function showSchedule() {
   showRefreshStatus(displayed ? undefined : bundleError);
   refreshButton.addEventListener("click", refreshSchedule);
   document.addEventListener("visibilitychange", () => {
-    updateMarkers();
     if (document.hidden) clearTimeout(refreshTimer);
     else queueRefresh(Math.max(0, nextResumeCheck - Date.now()) + randomDelay(2000, 12000));
   });
@@ -1173,6 +1241,9 @@ showSchedule().catch((error) => {
   showRefreshStatus(error);
 });
 setInterval(updateMarkers, 15000);
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden) updateMarkers();
+});
 
 </script>
 </body>
