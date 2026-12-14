@@ -178,6 +178,9 @@ h2 { font-size: 1.32rem; color: var(--wine); }
 .scroll-bar { position: relative; overflow: hidden; overflow: clip; color: var(--cream); container-type: inline-size; }
 .scroll-bar .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; column-gap: 14px; padding-block: 3px; }
 .scroll-bar .stream { min-height: 32px; padding-inline: 7px; font-size: .81rem; background: var(--card); color: var(--wine); }
+header:not(.is-stuck) .scroll-bar .stream { width: min(1056px, calc(100vw - 28px)); min-height: 64px; padding-inline: 24px; font-size: clamp(1.1rem, 2vw, 1.5rem); }
+header:not(.is-stuck) .scroll-bar { overflow: visible; }
+header:not(.is-stuck) .scroll-title, header:not(.is-stuck) .scroll-days { display: none; }
 .scroll-bar:not(.is-measured) .stream { visibility: hidden; }
 .twitch-slot { display: flex; align-items: center; }
 .twitch-slot .stream { position: relative; z-index: 1; transform: translate(var(--twitch-x, 0px), var(--twitch-y, 0px)); }
@@ -234,7 +237,6 @@ h2 { font-size: 1.32rem; color: var(--wine); }
 .facts dd { margin: 0; }
 .info ul { margin: 5px 0 0; padding-left: 1.25em; }
 .info a { color: var(--sea); text-underline-offset: 3px; }
-.slot-link { display: inline-block; margin-top: 6px; color: var(--sea); font-size: .82rem; }
 footer { background: var(--sea); color: var(--cream); padding-block: 14px; font: 400 1.24rem var(--display); }
 .shore { display: none; }
 @media (max-width: 620px) {
@@ -405,6 +407,8 @@ const pageScroll = byId("page-scroll");
 const scrollBar = byId("scroll-bar");
 const siteHeader = byId("site-header");
 const scheduleIntro = byId("schedule-intro");
+const eventDetails = siteHeader.querySelector(".details");
+const scheduleMain = scheduleIntro.parentElement;
 const twitchSlot = byId("twitch-slot");
 const scrollTitle = byId("scroll-title");
 const scrollDays = byId("scroll-days");
@@ -472,7 +476,7 @@ function runnerLinks(value) {
 function renderDetails(slot) {
   const info = element("div", null, "info");
   const facts = element("dl", null, "facts");
-  for (const [label, value] of [["目標タイム", slot.kind === "採用" ? targetTime(slot.est) : ""], ["セットアップ時間", durationLabel(slot.setup)],
+  for (const [label, value] of [["予定タイム", slot.kind === "採用" ? targetTime(slot.est) : ""],
     ["機種", slot.hardware], ["カテゴリ", slot.style]]) {
     if (value && value !== "-") facts.append(element("dt", label), element("dd", value));
   }
@@ -498,14 +502,15 @@ function renderDetails(slot) {
   return reveal;
 }
 
-function durationLabel(value) {
-  const parts = /^(\d+):([0-5]\d):[0-5]\d$/.exec(value);
-  return parts ? Number(parts[1]) + ":" + parts[2] : value;
-}
-
 function targetTime(value) {
   const parts = /^(\d{1,2}):([0-5]\d):([0-5]\d)$/.exec(value);
   return parts ? parts[1].padStart(2, "0") + ":" + parts[2] + ":" + parts[3] : "";
+}
+
+function performanceEndTime(slot) {
+  const parts = /^(\d+):([0-5]\d):([0-5]\d)$/.exec(slot.setup);
+  const setup = ((Number(parts[1]) * 60 + Number(parts[2])) * 60 + Number(parts[3])) * 1000;
+  return new Date(slot.until - setup + jstOffset).toISOString().slice(11, 16);
 }
 
 function slotIdentity(slot) {
@@ -567,7 +572,7 @@ function renderSchedule(schedule) {
       const marker = element("span", null, "marker");
       marker.hidden = true;
       timing.append(time);
-      if (!support) timing.append(element("span", "–" + slot.end, "end"));
+      if (!support) timing.append(element("span", "–" + performanceEndTime(slot), "end"));
       timing.append(marker);
       const program = element("details", null, "program");
       const summary = element("summary");
@@ -579,9 +584,6 @@ function renderSchedule(schedule) {
         summary.append(people);
       }
       const detail = renderDetails(slot);
-      const permalink = element("a", "この枠へのリンク", "slot-link");
-      permalink.href = "#" + item.id;
-      detail.append(permalink);
       program.append(summary, detail);
       item.append(timing, program);
       entries.push({ slot, marker, item, summary });
@@ -791,6 +793,8 @@ function measureLayout(top) {
   const finWidth = fin.offsetWidth;
   const barRect = scrollBar.getBoundingClientRect();
   const slotRect = twitchSlot.getBoundingClientRect();
+  const detailsRect = eventDetails.getBoundingClientRect();
+  const scheduleRect = scheduleMain.getBoundingClientRect();
   const barHeight = barRect.height;
   const mastheadOffset = siteHeader.getBoundingClientRect().height - barHeight;
   // 開閉後の現在位置を基準にする。次のスクロールから新しい末尾へ進む。
@@ -815,7 +819,7 @@ function measureLayout(top) {
   pageScroll.style.setProperty("--schedule-intro-height", introHeight + "px");
   // ボタンのレイアウト位置から、帯中央までの差だけを移動量にする。
   scrollBar.style.setProperty("--twitch-x", (barRect.left + barRect.width / 2 - slotRect.left - slotRect.width / 2) + "px");
-  scrollBar.style.setProperty("--twitch-y", (barRect.top + barHeight / 2 - slotRect.top - slotRect.height / 2) + "px");
+  scrollBar.style.setProperty("--twitch-y", ((detailsRect.bottom + scheduleRect.top) / 2 - slotRect.top - slotRect.height / 2) + "px");
   scrollBar.classList.add("is-measured");
 }
 
