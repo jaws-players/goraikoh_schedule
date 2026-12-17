@@ -613,14 +613,21 @@ function updateMarkers(now = previewNow ?? Date.now()) {
   scrollDays.querySelector(".jump-now").hidden = !currentEntry;
 }
 
-let openedSlotHash = false;
-function openSlotHash() {
-  const target = entries.find(({ item }) => "#" + item.id === location.hash);
-  if (!target) return;
-  openedSlotHash = true;
-  moveTo(target.item, target.summary, true);
+let openedInitialHash = false;
+function openLocationHash() {
+  const slot = entries.find(({ item }) => "#" + item.id === location.hash);
+  if (slot) {
+    moveTo(slot.item, slot.summary, true);
+    return true;
+  }
+  const day = daySections.find(({ panel }) => "#" + panel.id === location.hash);
+  if (!day) return false;
+  moveTo(day.panel, day.panel.firstElementChild, true);
+  return true;
 }
-window.addEventListener("hashchange", openSlotHash);
+window.addEventListener("hashchange", () => {
+  if (openLocationHash()) openedInitialHash = true;
+});
 
 pageScroll.addEventListener("click", (event) => {
   const summary = event.target.closest(".program summary");
@@ -1097,8 +1104,10 @@ function paintSchedule(schedule) {
   updateMarkers();
   pageScroll.scrollTop = top;
   invalidateLayout();
-  if (!openedSlotHash && location.hash.startsWith("#slot-")) {
-    requestAnimationFrame(() => requestAnimationFrame(openSlotHash));
+  if (!openedInitialHash && location.hash) {
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      openedInitialHash = openLocationHash();
+    }));
   }
 }
 
