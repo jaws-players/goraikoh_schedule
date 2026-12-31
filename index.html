@@ -72,6 +72,8 @@ const AVAILABLE_ART = ["fin","sky","wave-1","wave-2","wave-3","wave-4"];
   --wine: #760e01;
   --ink: #261d19;
   --control-radius: 7px;
+  --tint: #eedbb7;
+  --sea-deep: #004763;
   /* 素材色は朝・昼・夕・夜の順。各色を #RRGGBB で指定する。 */
   --sky-colors: #f5d8ae #cee9e9 #ffb572 #536c87;
   --wave-1-colors: #c2ded1 #c4eafb #ffd39a #93afc8;
@@ -168,7 +170,7 @@ h2 { font-size: 1.32rem; color: var(--wine); }
 .day-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 9px; margin-top: 10px; }
 #day-links { justify-content: flex-start; }
 .day-link, .jump-now { display: inline-flex; align-items: center; justify-content: center; gap: .2em; min-height: 44px; padding: 5px 11px; border: 0; border-radius: var(--control-radius); background: transparent; color: var(--wine); font: inherit; font-weight: 900; line-height: 1.25; text-align: center; text-decoration: none; cursor: pointer; }
-.day-link { border: 2px solid currentColor; padding: 3px 9px; background: var(--paper); }
+.day-link { border: 2px solid transparent; padding: 3px 9px; background: var(--tint); }
 #day-links .day-link { min-inline-size: max(86px, 6em); padding-inline: 4px; }
 #day-links .day-link, .scroll-days .day-link { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .day-link .weekday { font-size: .91em; font-feature-settings: "palt"; }
@@ -194,9 +196,9 @@ header:not(.is-stuck) .scroll-title, header:not(.is-stuck) .scroll-days { displa
 .scroll-date-slot > * { grid-area: 1 / 1; }
 .scroll-date-measure { visibility: hidden; }
 .scroll-days .day-link, .scroll-days .jump-now { padding-inline: 8px; }
-.scroll-days .day-link { min-inline-size: max(40px, 3.1em); padding-inline: 2px; color: var(--cream); background: var(--sea); }
-.scroll-days .day-link:hover, .scroll-days [aria-current="date"] { background: var(--cream); border-color: var(--cream); color: var(--wine); }
-.scroll-days .jump-now { border: 2px solid var(--cream); padding: 3px 6px; }
+.scroll-days .day-link { min-inline-size: max(40px, 3.1em); padding-inline: 2px; color: var(--cream); background: var(--sea-deep); }
+.scroll-days .day-link:hover, .scroll-days [aria-current="date"] { background: var(--cream); color: var(--wine); }
+.scroll-days .jump-now { border: 2px solid transparent; padding: 3px 6px; }
 .day-section { margin-top: clamp(42px, 6vw, 68px); scroll-margin-top: 22px; }
 .day-heading { color: var(--wine); text-align: center; font: 900 clamp(28px, 5vw, 45px)/1.15 var(--display); padding-bottom: 15px; border-bottom: 2px solid var(--wine); }
 .section-nav { font-size: .88rem; }
@@ -212,7 +214,7 @@ header:not(.is-stuck) .scroll-title, header:not(.is-stuck) .scroll-days { displa
 .session time { display: inline-block; font: 400 1.5rem/.95 var(--display); color: var(--wine); white-space: nowrap; }
 .end { display: block; color: var(--sea); font-size: .85rem; font-weight: 700; }
 .meta { color: var(--sea); font-size: .9rem; font-weight: 700; }
-.category { display: inline-block; border: 2px solid currentColor; border-radius: var(--control-radius); background: var(--card); color: var(--wine); margin: 6px 0 4px; padding: 0 7px; }
+.category { display: inline-block; border: 2px solid transparent; border-radius: var(--control-radius); background: var(--tint); color: var(--wine); margin: 6px 0 4px; padding: 0 7px; }
 .people { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 12px; }
 .names { font-weight: 700; }
 .support { color: var(--sea); }
@@ -255,7 +257,7 @@ footer { background: var(--sea); color: var(--cream); padding-block: 14px; font:
   .scroll-title { min-width: 0; overflow-wrap: anywhere; }
   .twitch-slot { flex: none; }
   .scroll-days { min-width: 0; }
-  .scroll-days .jump-now { background: var(--sea); color: var(--cream); }
+  .scroll-days .jump-now { background: var(--sea-deep); color: var(--cream); }
 }
 @media (max-width: 360px) {
   .scroll-title { display: none; }
